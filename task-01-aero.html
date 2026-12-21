@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 01/03: Aerodynamic Verification — Siva Sista</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B4D5C'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='600' fill='%23FDFBF7'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-name">Siva Sista</span>
+        <span class="brand-sub">Aerospace Systems &amp; Simulation</span>
+      </div>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="project.html" class="active">Project</a>
+        <a href="approach.html">Approach</a>
+        <a href="background.html">Background</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="breadcrumb">
+        <a href="project.html">← Back to Project</a>
+        <span>TASK 01 / 03 · AERODYNAMICS &amp; V&amp;V · DEC 2026</span>
+      </div>
+
+      <section class="prose">
+        <div class="kicker">Clean-Room Baseline · Verification Study</div>
+        <h1>Automated 4-Step Aerodynamic Verification of a &lt;25 kg Quad-Tilt-Rotor</h1>
+        <p class="lead">
+          In tilt-rotor development, jumping straight into flight-control tuning with rough, unverified aerodynamic assumptions is an easy way to lose weeks of work — or risk a prototype during early flight testing.
+        </p>
+      </section>
+
+      <!-- Visual Plate Switcher -->
+      <figure class="media-box">
+        <div class="media-bar">
+          <div class="seg-group" role="group" aria-label="Visual plate switcher">
+            <button id="btn-png" class="seg-btn active" type="button" onclick="switchMedia('png')">Static Verification Plate (PNG)</button>
+            <button id="btn-gif" class="seg-btn" type="button" onclick="switchMedia('gif')">360° Wake &amp; Pressure Orbit (GIF)</button>
+          </div>
+          <span class="media-hint">Click visual to zoom full-screen</span>
+        </div>
+        <div class="media-stage">
+          <img id="media-img" src="assets/TiltRotor_VSPAERO.png" alt="Automated OpenVSP and VSPAERO 4-step verification plate" onclick="openLightbox()" />
+        </div>
+        <figcaption id="media-cap" class="media-caption">
+          Fig. 1.1 — Hybrid thick-fuselage + thin-wing vortex-lattice solve (AoA = 4.0°, V_inf = 25.0 m/s, Re = 643k), wake convergence history, and −90° to +90° post-stall curve.
+        </figcaption>
+      </figure>
+
+      <!-- Interactive 4-Step Aerodynamic Explorer -->
+      <h2 style="margin-top: 8px;">Interactive 4-Step Verification Explorer</h2>
+      <p class="prose" style="font-size: 14.5px; color: var(--ink-muted); margin-bottom: 14px;">
+        Inspect and interact with each stage of the four-step aerodynamic verification pass below.
+      </p>
+
+      <section class="explorer" aria-label="Interactive 4-step aerodynamic explorer">
+        <div class="explorer-tabs" role="tablist">
+          <button class="exp-tab active" type="button" role="tab" data-panel="panel-1">1. Drag Buildup</button>
+          <button class="exp-tab" type="button" role="tab" data-panel="panel-2">2. Virtual Wind Tunnel</button>
+          <button class="exp-tab" type="button" role="tab" data-panel="panel-3">3. Stability &amp; Control</button>
+          <button class="exp-tab" type="button" role="tab" data-panel="panel-4">4. Post-Stall Transition</button>
+        </div>
+
+        <!-- TAB 1: INTERACTIVE DONUT + TOP-DOWN PLANFORM HIGHLIGHT -->
+        <div id="panel-1" class="exp-panel active" role="tabpanel">
+          <div class="chip-row" style="margin-bottom: 12px;">
+            <span class="chip chip-teal">Total CD0 = 0.020</span>
+            <span class="chip">6 Airframe Surfaces</span>
+          </div>
+          <p class="exp-intro">
+            Hover or click any slice on the donut chart, any surface on the top-down schematic, or a legend chip below to inspect its share of zero-lift parasite drag.
+          </p>
+          <div class="donut-grid">
+            <div class="svg-frame" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+              <div class="svg-label" style="align-self:flex-start;">Component Drag Share (%)</div>
+              <svg id="svg-donut" viewBox="0 0 260 240" style="width:100%;max-width:290px;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive drag buildup donut chart"></svg>
+            </div>
+            <div class="svg-frame" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+              <div class="svg-label" style="align-self:flex-start;">Top-Down Component Highlight</div>
+              <svg id="svg-planform" viewBox="0 0 280 240" style="width:100%;max-width:320px;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive top-down aircraft component highlight"></svg>
+            </div>
+          </div>
+          <div class="donut-legend" id="donut-legend"></div>
+          <div class="donut-caption" id="donut-caption"></div>
+        </div>
+
+        <!-- TAB 2: VIRTUAL WIND TUNNEL (4 SEPARATE INTERACTIVE GRAPHS) -->
+        <div id="panel-2" class="exp-panel" role="tabpanel">
+          <div class="chip-row" style="margin-bottom: 12px;">
+            <span class="chip" id="t2-aoa-chip">Selected: AoA = +4°</span>
+            <span class="chip chip-teal" id="t2-cl-chip">CL = +0.64</span>
+            <span class="chip" id="t2-lod-chip">L/D = 13.6</span>
+            <span class="chip chip-ochre" id="t2-cm-chip">Cm = −0.11</span>
+            <span class="chip chip-forest">V&amp;V Gate: PASS</span>
+          </div>
+          <p class="exp-intro">
+            Select an angle of attack (or click any point on the three sweep graphs) to inspect lift, efficiency, pitching moment, and wake-convergence history for that flight condition.
+          </p>
+          <div class="pill-row" id="t2-pills" role="group" aria-label="Cruise angle of attack selector"></div>
+          <div class="conv-grid">
+            <div class="svg-frame">
+              <div class="svg-label">Lift Curve — CL(α)</div>
+              <svg id="svg-t2-cl" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Attached-flow lift curve CL versus angle of attack"></svg>
+              <div class="svg-subread" id="t2-cl-read"></div>
+            </div>
+            <div class="svg-frame">
+              <div class="svg-label">Aerodynamic Efficiency — L/D(α)</div>
+              <svg id="svg-t2-lod" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Attached-flow lift-to-drag ratio L/D versus angle of attack"></svg>
+              <div class="svg-subread" id="t2-lod-read"></div>
+            </div>
+            <div class="svg-frame">
+              <div class="svg-label">Pitching Moment — Cm(α)</div>
+              <svg id="svg-t2-cm" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Attached-flow pitching moment Cm versus angle of attack"></svg>
+              <div class="svg-subread" id="t2-cm-read"></div>
+            </div>
+            <div class="svg-frame">
+              <div class="svg-label">Wake Convergence — Log10 Deltas (Iter 2–18)</div>
+              <svg id="svg-conv" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Live wake convergence log plot"></svg>
+              <div class="svg-subread" id="t2-conv-read"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: INTERACTIVE DISTURBANCE & CONTROL RESPONSE SIMULATOR -->
+        <div id="panel-3" class="exp-panel" role="tabpanel">
+          <div class="chip-row" style="margin-bottom: 12px;">
+            <span class="chip chip-forest">Static Margin = 32.1% MAC</span>
+            <span class="chip">Statically Stable</span>
+          </div>
+          <p class="exp-intro">
+            Select a disturbance or control-surface input below to verify the direction of the aircraft's restoring moment, damping torque, or control response.
+          </p>
+
+          <div class="svg-frame" style="margin-bottom: 18px;">
+            <div class="svg-label">Relative Longitudinal Balance — Centre of Gravity vs. Neutral Point (% MAC)</div>
+            <svg id="svg-cg" viewBox="0 0 760 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Relative CG vs Neutral Point diagram"></svg>
+          </div>
+
+          <div class="pill-row" id="t3-resp-btns" role="group" aria-label="Disturbance and control response selector"></div>
+          <div class="resp-grid">
+            <div class="svg-frame">
+              <div class="svg-label" id="t3-svg-label">Aerodynamic Response Schematic</div>
+              <svg id="svg-resp" viewBox="0 0 460 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive disturbance and control response schematic"></svg>
+            </div>
+            <div class="resp-desc" id="t3-resp-desc"></div>
+          </div>
+
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Stability / Control Family</th>
+                <th>Expected Physics Sign</th>
+                <th>Assessment</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Longitudinal Pitch Stiffness</td>
+                <td class="mono">Cm_α &lt; 0 (nose-down restoring)</td>
+                <td><span class="badge badge-forest">Verified PASS</span></td>
+              </tr>
+              <tr>
+                <td>Pitch, Roll &amp; Yaw Rate Damping</td>
+                <td class="mono">Cm_q, Cl_p, Cn_r &lt; 0 (motion-opposing)</td>
+                <td><span class="badge badge-forest">Verified PASS</span></td>
+              </tr>
+              <tr>
+                <td>Lateral Dihedral &amp; Weathercock</td>
+                <td class="mono">Cl_β &lt; 0, Cn_β &gt; 0 (self-centring)</td>
+                <td><span class="badge badge-forest">Verified PASS</span></td>
+              </tr>
+              <tr>
+                <td>Primary Control Authority</td>
+                <td class="mono">Elevator, Aileron, Rudder sign check</td>
+                <td><span class="badge badge-forest">Verified PASS</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- TAB 4: POST-STALL TRANSITION WITH PRESETS, PLAY/PAUSE & CLICK-ON-CURVE -->
+        <div id="panel-4" class="exp-panel" role="tabpanel">
+          <div class="chip-row" style="margin-bottom: 12px;">
+            <span class="chip">CL_max = 1.41</span>
+            <span class="chip">V_stall = 17.8 m/s</span>
+          </div>
+          <p class="exp-intro">
+            Scrub the slider, choose a preset attitude, press Play Sweep, or click anywhere on the polar curve to see how attached cruise polars blend into the post-stall envelope.
+          </p>
+
+          <div class="pill-row" id="t4-presets" role="group" aria-label="Post-stall preset angles"></div>
+
+          <div class="stall-controls">
+            <button id="t4-play" class="seg-btn" type="button">Play Sweep</button>
+            <div class="stall-slider-wrap">
+              <span>−90°</span>
+              <input id="aoa-slider" type="range" min="0" max="24" step="1" value="12" aria-label="Angle of attack trend index" />
+              <span>+90°</span>
+            </div>
+            <div class="stall-readout" id="aoa-readout">α = +4°</div>
+            <span class="badge badge-forest" id="regime-badge">Attached Cruise</span>
+            <span class="chip" id="cl-chip">CL ≈ +0.64</span>
+            <span class="chip" id="cd-chip">CD ≈ 0.05</span>
+          </div>
+
+          <div class="stall-grid">
+            <div class="svg-frame">
+              <div class="svg-label">Pitch Attitude vs. Oncoming Flow</div>
+              <svg id="svg-airfoil" viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Airfoil pitch attitude schematic"></svg>
+            </div>
+            <div class="svg-frame">
+              <div class="svg-label">Illustrative CL &amp; CD Polar Trend (−90° to +90°) — Click Curve to Scrub</div>
+              <svg id="svg-polar" viewBox="0 0 460 220" style="cursor:pointer;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Post-stall CL and CD polar curve"></svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="prose">
+        <div class="note-footer">
+          <span>Next step: integrating these aerodynamic trends into the system architecture and coupled tilt-mechanism model.</span>
+          <a class="action-link" href="https://lnkd.in/p/dpfp7Y7s" target="_blank" rel="noopener">Discuss on LinkedIn Post ↗</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Siva Sista · Magdeburg, Germany</span>
+      <div class="footer-links">
+        <a href="project.html">← Back to Project</a>
+        <a href="https://de.linkedin.com/in/siva-sista" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Lightbox -->
+  <div id="lightbox" class="lightbox hidden" onclick="closeLightbox()" role="dialog" aria-label="Expanded figure view">
+    <img id="lightbox-img" src="" alt="Expanded aerodynamic verification plate" />
+  </div>
+
+  <script>
+    // Media Switcher & Lightbox
+    const mediaImg = document.getElementById('media-img');
+    const mediaCap = document.getElementById('media-cap');
+    const btnPng = document.getElementById('btn-png');
+    const btnGif = document.getElementById('btn-gif');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    function switchMedia(mode) {
+      if (mode === 'gif') {
+        mediaImg.src = 'assets/TiltRotor_VSPAERO_Orbit.gif';
+        mediaCap.textContent = 'Fig. 1.2 — 360° orbital sweep of surface pressure (Cp) contours and trailing vortex wake sheet (hybrid VLM baseline).';
+        btnGif.classList.add('active');
+        btnPng.classList.remove('active');
+      } else {
+        mediaImg.src = 'assets/TiltRotor_VSPAERO.png';
+        mediaCap.textContent = 'Fig. 1.1 — Hybrid thick-fuselage + thin-wing vortex-lattice solve (AoA = 4.0°, V_inf = 25.0 m/s, Re = 643k), wake convergence history, and −90° to +90° post-stall curve.';
+        btnPng.classList.add('active');
+        btnGif.classList.remove('active');
+      }
+    }
+    function openLightbox() {
+      lightboxImg.src = mediaImg.src;
+      lightbox.classList.remove('hidden');
+    }
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // Explorer Tab Switching
+    document.querySelectorAll('.exp-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.exp-tab, .exp-panel').forEach(el => el.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.panel).classList.add('active');
+      });
+    });
+
+    // ================= TAB 1: INTERACTIVE DONUT + TOP-DOWN PLANFORM =================
+    const DRAG_PARTS = [
+      { id: 'wing',  name: 'Main Wing',           pct: 56.1, color: '#1B4D5C', note: 'Dominates wetted area and profile drag in cruise, which is typical for a clean fixed-wing tilt-rotor configuration.' },
+      { id: 'htail', name: 'Horizontal Tail',     pct: 19.3, color: '#2B6E68', note: 'Secondary lifting surface sized to maintain longitudinal stability and pitch trim authority during wing-borne flight.' },
+      { id: 'fuse',  name: 'Centre Fuselage',     pct: 13.3, color: '#B85D19', note: 'Houses core payload and avionics; form factor reflects streamlined thickness-to-length ratio.' },
+      { id: 'vtail', name: 'Twin Vertical Tails', pct: 7.7,  color: '#6E4B7A', note: 'Provides directional weathercock stiffness and yaw damping without excessive cruise drag penalty.' },
+      { id: 'rboom', name: 'Rotor Booms',         pct: 2.4,  color: '#B94A3E', note: 'Slender longitudinal supports positioning the four tilting nacelle mounts clear of the primary wing wake.' },
+      { id: 'tboom', name: 'Tail Booms',          pct: 1.3,  color: '#78716C', note: 'Twin slender booms linking the main lifting structure to the empennage assembly.' }
+    ];
+
+    let activeDragIdx = 0;
+    function renderDrag() {
+      const svgD = document.getElementById('svg-donut');
+      const cx = 130, cy = 120, rOut = 88, rIn = 52;
+      let ang = -Math.PI / 2;
+      let paths = '';
+      DRAG_PARTS.forEach((c, idx) => {
+        const da = (c.pct / 100) * Math.PI * 2;
+        const a0 = ang, a1 = ang + da;
+        ang = a1;
+        const large = da > Math.PI ? 1 : 0;
+        const rr = idx === activeDragIdx ? rOut + 7 : rOut;
+        const x0 = cx + rr * Math.cos(a0), y0 = cy + rr * Math.sin(a0);
+        const x1 = cx + rr * Math.cos(a1), y1 = cy + rr * Math.sin(a1);
+        const xi1 = cx + rIn * Math.cos(a1), yi1 = cy + rIn * Math.sin(a1);
+        const xi0 = cx + rIn * Math.cos(a0), yi0 = cy + rIn * Math.sin(a0);
+        const d = `M${x0.toFixed(1)},${y0.toFixed(1)} A${rr},${rr} 0 ${large} 1 ${x1.toFixed(1)},${y1.toFixed(1)} L${xi1.toFixed(1)},${yi1.toFixed(1)} A${rIn},${rIn} 0 ${large} 0 ${xi0.toFixed(1)},${yi0.toFixed(1)} Z`;
+        paths += `<path d="${d}" fill="${c.color}" opacity="${idx === activeDragIdx ? 1 : 0.78}" stroke="#FDFBF7" stroke-width="2" style="cursor:pointer;transition:opacity 0.12s;" data-idx="${idx}"/>`;
+      });
+      const sel = DRAG_PARTS[activeDragIdx];
+      svgD.innerHTML = paths + `
+        <text x="${cx}" y="${cy - 8}" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600" fill="#44403C">${sel.name}</text>
+        <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="17" font-weight="600" fill="#1C1917">${sel.pct.toFixed(1)}%</text>
+      `;
+
+      const colOf = id => {
+        const idx = DRAG_PARTS.findIndex(c => c.id === id);
+        return idx === activeDragIdx ? DRAG_PARTS[idx].color : '#DDD6C9';
+      };
+      const opOf = id => (DRAG_PARTS.findIndex(c => c.id === id) === activeDragIdx ? 0.96 : 0.65);
+      const stOf = id => (DRAG_PARTS.findIndex(c => c.id === id) === activeDragIdx ? '#1C1917' : '#78716C');
+
+      document.getElementById('svg-planform').innerHTML = `
+        <rect x="6" y="6" width="268" height="228" rx="5" fill="#FDFBF7" stroke="#EAE3D7"/>
+        <!-- Rotor Booms -->
+        <rect x="74" y="42" width="6" height="128" rx="2" fill="${colOf('rboom')}" opacity="${opOf('rboom')}" stroke="${stOf('rboom')}" stroke-width="0.6" data-part="rboom" style="cursor:pointer"/>
+        <rect x="200" y="42" width="6" height="128" rx="2" fill="${colOf('rboom')}" opacity="${opOf('rboom')}" stroke="${stOf('rboom')}" stroke-width="0.6" data-part="rboom" style="cursor:pointer"/>
+        <!-- Main Wing -->
+        <polygon points="140,70 114,86 30,128 22,148 112,130 140,124 168,130 258,148 250,128 166,86" fill="${colOf('wing')}" opacity="${opOf('wing')}" stroke="${stOf('wing')}" stroke-width="0.9" data-part="wing" style="cursor:pointer"/>
+        <!-- Tail Booms -->
+        <rect x="124" y="136" width="5" height="62" rx="2" fill="${colOf('tboom')}" opacity="${opOf('tboom')}" stroke="${stOf('tboom')}" stroke-width="0.6" data-part="tboom" style="cursor:pointer"/>
+        <rect x="151" y="136" width="5" height="62" rx="2" fill="${colOf('tboom')}" opacity="${opOf('tboom')}" stroke="${stOf('tboom')}" stroke-width="0.6" data-part="tboom" style="cursor:pointer"/>
+        <!-- Horizontal Tail -->
+        <polygon points="92,186 188,186 182,214 98,214" fill="${colOf('htail')}" opacity="${opOf('htail')}" stroke="${stOf('htail')}" stroke-width="0.9" data-part="htail" style="cursor:pointer"/>
+        <!-- Twin Vertical Tails -->
+        <rect x="90" y="188" width="6" height="30" rx="2" fill="${colOf('vtail')}" opacity="${opOf('vtail')}" stroke="${stOf('vtail')}" stroke-width="0.8" data-part="vtail" style="cursor:pointer"/>
+        <rect x="184" y="188" width="6" height="30" rx="2" fill="${colOf('vtail')}" opacity="${opOf('vtail')}" stroke="${stOf('vtail')}" stroke-width="0.8" data-part="vtail" style="cursor:pointer"/>
+        <!-- Centre Fuselage -->
+        <ellipse cx="140" cy="103" rx="18" ry="60" fill="${colOf('fuse')}" opacity="${opOf('fuse')}" stroke="${stOf('fuse')}" stroke-width="0.9" data-part="fuse" style="cursor:pointer"/>
+      `;
+
+      document.getElementById('donut-legend').innerHTML = DRAG_PARTS.map((c, idx) => `
+        <button type="button" class="legend-chip ${idx === activeDragIdx ? 'active' : ''}" data-idx="${idx}">
+          <span class="swatch" style="background:${c.color}"></span>
+          <span>${c.name}</span>
+          <span style="color:#78716C;">${c.pct.toFixed(1)}%</span>
+        </button>
+      `).join('');
+
+      document.getElementById('donut-caption').innerHTML = `<strong>${sel.name} (${sel.pct.toFixed(1)}% share):</strong> ${sel.note}`;
+
+      const bindSelect = (selector, getIdx) => {
+        document.querySelectorAll(selector).forEach(el => {
+          const select = () => {
+            const ni = getIdx(el);
+            if (ni >= 0 && ni !== activeDragIdx) {
+              activeDragIdx = ni;
+              renderDrag();
+            }
+          };
+          el.addEventListener('click', select);
+          el.addEventListener('mouseenter', select);
+        });
+      };
+      bindSelect('#svg-donut [data-idx]', el => parseInt(el.dataset.idx, 10));
+      bindSelect('#donut-legend [data-idx]', el => parseInt(el.dataset.idx, 10));
+      bindSelect('#svg-planform [data-part]', el => DRAG_PARTS.findIndex(c => c.id === el.dataset.part));
+    }
+    renderDrag();
+
+    // ================= TAB 2: VIRTUAL WIND TUNNEL (4 GRAPHS) =================
+    const SWEEP_PTS = [
+      [-4,-0.11,-3.7,0.11],[-2,0.08,2.8,0.06],[0,0.27,8.7,0.00],
+      [2,0.45,12.3,-0.05],[4,0.64,13.6,-0.11],[6,0.82,13.6,-0.16],
+      [8,1.00,12.9,-0.22],[10,1.18,12.0,-0.27],[12,1.36,11.1,-0.33]
+    ];
+    const CONV_TRACES = {
+      "-4": [[2,0.114927,0.003332],[3,0.003706,0.00109],[4,0.001052,0],[5,0.000446,0.00003],[6,0.000748,0.000021],[7,0.000319,0.000015],[8,0.000356,0.00001],[9,0.000187,0.000003],[10,0.000165,0.00001],[11,0.000171,0.000004],[12,0.000468,0.000016],[13,0.000023,0.000002],[14,0.000015,0.000004],[15,0.000036,0],[16,0.000008,0],[17,0.000011,0],[18,0.00006,0.000004]],
+      "-2": [[2,0.078202,0.0018],[3,0.004085,0.001273],[4,0.002386,0.000154],[5,0.000339,0.000033],[6,0.00082,0.000006],[7,0.000535,0.000003],[8,0.000397,0.000016],[9,0.000168,0.000003],[10,0.000262,0.000004],[11,0.000285,0.000003],[12,0.000098,0.000002],[13,0.000015,0.000004],[14,0.000031,0.000003],[15,0.000074,0.000001],[16,0.000057,0.000001],[17,0.000022,0],[18,0.000091,0.000004]],
+      "0":  [[2,0.263503,0.004318],[3,0.000999,0.001372],[4,0.00061,0.000082],[5,0.000466,0.000036],[6,0.000424,0.000012],[7,0.000811,0.000008],[8,0.00013,0.000002],[9,0.00038,0.000006],[10,0.00021,0],[11,0.000383,0.000001],[12,0.000123,0.000004],[13,0.000025,0],[14,0.000005,0.000002],[15,0.000041,0.000002],[16,0.000254,0.000002],[17,0.000017,0.000002],[18,0.000213,0.000001]],
+      "2":  [[2,0.448064,0.010935],[3,0.001179,0.000845],[4,0.001915,0.000187],[5,0.002139,0.000131],[6,0.00031,0.000027],[7,0.00052,0.00003],[8,0.000129,0.000022],[9,0.000317,0.000009],[10,0.00016,0.000029],[11,0.000049,0.000001],[12,0.000041,0.000003],[13,0.000026,0.000034],[14,0.000051,0.000001],[15,0.000052,0.000011],[16,0.000072,0.000004],[17,0.000105,0.000014],[18,0.00004,0.000002]],
+      "4":  [[2,0.623573,0.020625],[3,0.008444,0.000962],[4,0.000789,0.000085],[5,0.003156,0.000348],[6,0.00017,0.000102],[7,0.000712,0.000056],[8,0.000715,0.000044],[9,0.000243,0.000026],[10,0.00026,0.000072],[11,0.000006,0.000012],[12,0.000205,0],[13,0.000258,0.000023],[14,0.000293,0.000062],[15,0.000169,0.000033],[16,0.000118,0.000035],[17,0.000204,0.000001],[18,0.00029,0.000009]],
+      "6":  [[2,0.796598,0.033311],[3,0.021748,0.002059],[4,0.001271,0.00015],[5,0.003662,0.000444],[6,0.000602,0.000082],[7,0.000755,0.000152],[8,0.000663,0.00007],[9,0.000184,0.000059],[10,0.000168,0.00003],[11,0.000001,0.000028],[12,0.000236,0.000018],[13,0.000104,0.00001],[14,0.000138,0.000031],[15,0.000166,0.000021],[16,0.000059,0.000038],[17,0.000139,0.000011],[18,0.000279,0.000006]],
+      "8":  [[2,0.976014,0.050216],[3,0.027969,0.002774],[4,0.000746,0.000268],[5,0.001515,0.000287],[6,0.001953,0.000304],[7,0.000039,0.000027],[8,0.000505,0.000082],[9,0.000083,0.000121],[10,0.000233,0.000005],[11,0.000553,0.000007],[12,0.000188,0.000035],[13,0.000185,0.000023],[14,0.000118,0.000011],[15,0.000129,0.000083],[16,0.000296,0.000037],[17,0.000212,0.000012],[18,0.000689,0.000089]],
+      "10": [[2,1.156502,0.070053],[3,0.032501,0.004248],[4,0.00307,0.000558],[5,0.002584,0.000301],[6,0.001536,0.000073],[7,0.000804,0.000174],[8,0.000798,0.000179],[9,0.000948,0.000163],[10,0.000364,0.000052],[11,0.000463,0.000026],[12,0.000018,0.00005],[13,0.000213,0.000004],[14,0.000465,0.000073],[15,0.000793,0.000279],[16,0.00018,0.000072],[17,0.000389,0.00001],[18,0.000383,0.000076]],
+      "12": [[2,1.333217,0.093724],[3,0.040417,0.005775],[4,0.006685,0.001389],[5,0.004575,0.000843],[6,0.000434,0.000094],[7,0.001524,0.000222],[8,0.000973,0.000233],[9,0.000939,0.000281],[10,0.000383,0.000181],[11,0.000266,0.000056],[12,0.000182,0.000058],[13,0.000012,0.000025],[14,0.000483,0.000154],[15,0.000481,0.000168],[16,0.000235,0.000051],[17,0.000381,0.000002],[18,0.000578,0.000042]]
+    };
+
+    let selAoa = 4;
+    function drawSweepChart(svgId, valIdx, opts) {
+      const svg = document.getElementById(svgId);
+      const W = 420, H = 220, ml = 46, mr = 16, mt = 16, mb = 30;
+      const pw = W - ml - mr, ph = H - mt - mb;
+      const xS = a => ml + ((a + 4) / 16) * pw;
+      const yS = v => mt + ((opts.ymax - v) / (opts.ymax - opts.ymin)) * ph;
+
+      let grid = '';
+      for (let i = 0; i <= 4; i++) {
+        const yv = opts.ymin + (i / 4) * (opts.ymax - opts.ymin);
+        const yy = yS(yv);
+        grid += `<line x1="${ml}" y1="${yy.toFixed(1)}" x2="${W - mr}" y2="${yy.toFixed(1)}" stroke="#EAE3D7"/>`;
+        grid += `<text x="${ml - 7}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#78716C">${opts.yFmt(yv)}</text>`;
+      }
+      if (opts.ymin < 0 && opts.ymax > 0) {
+        grid += `<line x1="${ml}" y1="${yS(0).toFixed(1)}" x2="${W - mr}" y2="${yS(0).toFixed(1)}" stroke="#A8A29E" stroke-width="1" stroke-dasharray="4 3"/>`;
+      }
+      SWEEP_PTS.forEach(p => {
+        grid += `<text x="${xS(p[0]).toFixed(1)}" y="${H - 11}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#78716C">${p[0]}°</text>`;
+      });
+
+      const linePts = SWEEP_PTS.map(p => `${xS(p[0]).toFixed(1)},${yS(p[valIdx]).toFixed(1)}`).join(' ');
+      const dots = SWEEP_PTS.map(p => {
+        const isSel = p[0] === selAoa;
+        return `<circle cx="${xS(p[0]).toFixed(1)}" cy="${yS(p[valIdx]).toFixed(1)}" r="${isSel ? 6 : 3.8}" fill="${isSel ? '#B85D19' : opts.color}" stroke="#FDFBF7" stroke-width="1.6" data-aoa="${p[0]}" style="cursor:pointer;"/>`;
+      }).join('');
+
+      svg.innerHTML = `
+        <rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="#FDFBF7" stroke="#DDD6C9"/>
+        ${grid}
+        <line x1="${xS(selAoa).toFixed(1)}" y1="${mt}" x2="${xS(selAoa).toFixed(1)}" y2="${mt + ph}" stroke="#1C1917" stroke-width="1" stroke-dasharray="3 3" opacity="0.4"/>
+        <polyline fill="none" stroke="${opts.color}" stroke-width="2.3" points="${linePts}"/>
+        ${dots}
+      `;
+      svg.querySelectorAll('[data-aoa]').forEach(dot => {
+        dot.onclick = () => { selAoa = parseInt(dot.dataset.aoa, 10); renderTab2(); };
+      });
+    }
+
+    function renderTab2() {
+      document.getElementById('t2-pills').innerHTML = SWEEP_PTS.map(p => `
+        <button type="button" class="pill-btn ${p[0] === selAoa ? 'active' : ''}" data-aoa="${p[0]}">${p[0] > 0 ? '+' : ''}${p[0]}°</button>
+      `).join('');
+      document.querySelectorAll('#t2-pills .pill-btn').forEach(b => {
+        b.onclick = () => { selAoa = parseInt(b.dataset.aoa, 10); renderTab2(); };
+      });
+
+      const cur = SWEEP_PTS.find(p => p[0] === selAoa);
+      const aoaFmt = `${selAoa > 0 ? '+' : ''}${selAoa}°`;
+      document.getElementById('t2-aoa-chip').textContent = `Selected: AoA = ${aoaFmt}`;
+      document.getElementById('t2-cl-chip').textContent = `CL = ${cur[1] >= 0 ? '+' : ''}${cur[1].toFixed(2)}`;
+      document.getElementById('t2-lod-chip').textContent = `L/D = ${cur[2].toFixed(1)}`;
+      document.getElementById('t2-cm-chip').textContent = `Cm = ${cur[3] >= 0 ? '+' : ''}${cur[3].toFixed(2)}`;
+
+      document.getElementById('t2-cl-read').textContent = `CL(${aoaFmt}) = ${cur[1] >= 0 ? '+' : ''}${cur[1].toFixed(2)}`;
+      document.getElementById('t2-lod-read').textContent = `L/D(${aoaFmt}) = ${cur[2].toFixed(1)}`;
+      document.getElementById('t2-cm-read').textContent = `Cm(${aoaFmt}) = ${cur[3] >= 0 ? '+' : ''}${cur[3].toFixed(2)}`;
+
+      drawSweepChart('svg-t2-cl',  1, { ymin: -0.25, ymax: 1.55, color: '#1B4D5C', yFmt: v => v.toFixed(2) });
+      drawSweepChart('svg-t2-lod', 2, { ymin: -5,    ymax: 15,   color: '#2B6E68', yFmt: v => v.toFixed(0) });
+      drawSweepChart('svg-t2-cm',  3, { ymin: -0.40, ymax: 0.20, color: '#B85D19', yFmt: v => v.toFixed(2) });
+
+      // Chart 4: Live Wake Convergence Log10 for selected AoA
+      const tr = CONV_TRACES[String(selAoa)];
+      const fin = tr[tr.length - 1];
+      document.getElementById('t2-conv-read').textContent = `Iter 18 (${aoaFmt}): |dCL| = ${fin[1].toExponential(2)} | |dCD| = ${fin[2].toExponential(2)}`;
+
+      const svgC = document.getElementById('svg-conv');
+      const W = 420, H = 220, mlc = 48, mrc = 14, mt = 16, mb = 30;
+      const pwc = W - mlc - mrc, ph = H - mt - mb;
+      const xC = it => mlc + ((it - 2) / 16) * pwc;
+      const yC = v => mt + ((0.0 - Math.max(-7, Math.min(0, Math.log10(Math.max(v, 1e-7))))) / 7) * ph;
+
+      let gC = '';
+      for (let e = -7; e <= 0; e++) {
+        const yy = yC(Math.pow(10, e));
+        gC += `<line x1="${mlc}" y1="${yy.toFixed(1)}" x2="${W - mrc}" y2="${yy.toFixed(1)}" stroke="#EAE3D7"/>`;
+        if (e % 2 === 0 || e === -3 || e === -7) {
+          gC += `<text x="${mlc - 6}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" fill="#78716C">1e${e}</text>`;
+        }
+      }
+      for (let it = 2; it <= 18; it += 2) {
+        gC += `<text x="${xC(it).toFixed(1)}" y="${H - 11}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#78716C">${it}</text>`;
+      }
+
+      const ptsCl = tr.map(t => `${xC(t[0]).toFixed(1)},${yC(t[1]).toFixed(1)}`).join(' ');
+      const ptsCd = tr.map(t => `${xC(t[0]).toFixed(1)},${yC(t[2]).toFixed(1)}`).join(' ');
+
+      svgC.innerHTML = `
+        <rect x="${mlc}" y="${mt}" width="${pwc}" height="${ph}" fill="#FDFBF7" stroke="#DDD6C9"/>
+        ${gC}
+        <line x1="${mlc}" y1="${yC(1e-3).toFixed(1)}" x2="${W - mrc}" y2="${yC(1e-3).toFixed(1)}" stroke="#B85D19" stroke-width="1.2" stroke-dasharray="5 3"/>
+        <text x="${W - mrc - 4}" y="${(yC(1e-3) - 4).toFixed(1)}" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" fill="#B85D19">|dCL| &lt; 1e-3</text>
+        <line x1="${mlc}" y1="${yC(1e-4).toFixed(1)}" x2="${W - mrc}" y2="${yC(1e-4).toFixed(1)}" stroke="#78716C" stroke-width="1.1" stroke-dasharray="3 3"/>
+        <text x="${W - mrc - 4}" y="${(yC(1e-4) - 4).toFixed(1)}" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" fill="#78716C">|dCD| &lt; 1e-4</text>
+        <polyline fill="none" stroke="#1B4D5C" stroke-width="2.1" points="${ptsCl}"/>
+        <polyline fill="none" stroke="#2A654A" stroke-width="2.1" points="${ptsCd}"/>
+        <g transform="translate(${mlc + 10}, ${mt + 12})">
+          <line x1="0" y1="0" x2="14" y2="0" stroke="#1B4D5C" stroke-width="2.1"/><text x="19" y="3.5" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#1B4D5C">|dCL|</text>
+          <line x1="58" y1="0" x2="72" y2="0" stroke="#2A654A" stroke-width="2.1"/><text x="77" y="3.5" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#2A654A">|dCD|</text>
+        </g>
+      `;
+    }
+    renderTab2();
+
+    // ================= TAB 3: CG BALANCE & INTERACTIVE DISTURBANCE RESPONSE =================
+    (function drawCG() {
+      const svg = document.getElementById('svg-cg');
+      svg.innerHTML = `
+        <rect x="0" y="0" width="760" height="112" fill="#FDFBF7"/>
+        <line x1="70" y1="56" x2="690" y2="56" stroke="#DDD6C9" stroke-width="5" stroke-linecap="round"/>
+        <line x1="310" y1="56" x2="495" y2="56" stroke="#2A654A" stroke-width="5"/>
+        <line x1="310" y1="32" x2="310" y2="80" stroke="#B85D19" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <line x1="495" y1="32" x2="495" y2="80" stroke="#1B4D5C" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <rect x="332" y="18" width="142" height="22" rx="11" fill="#ECF5F0" stroke="#B8D9C7"/>
+        <text x="403" y="33" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#2A654A">SM = 32.1% MAC</text>
+        <circle cx="310" cy="56" r="9" fill="#B85D19" stroke="#FDFBF7" stroke-width="2.5"/>
+        <text x="310" y="96" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#B85D19">CG (Ref Datum)</text>
+        <circle cx="495" cy="56" r="9" fill="#1B4D5C" stroke="#FDFBF7" stroke-width="2.5"/>
+        <text x="495" y="96" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#1B4D5C">Neutral Point (NP)</text>
+        <text x="70" y="96" text-anchor="start" font-family="'JetBrains Mono', monospace" font-size="10" fill="#78716C">← Forward</text>
+        <text x="690" y="96" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="10" fill="#78716C">Aft →</text>
+      `;
+    })();
+
+    const RESPONSES = [
+      { id: 'alpha', label: '+Alpha (Gust)', title: 'Angle-of-Attack Gust (+Δα)', sign: 'Cm_α < 0 · VERIFIED PASS', outcome: 'Nose-Down Restoring Moment', arrow: 'M290,118 Q338,80 302,48', msg: 'A nose-up gust adds lift aft of the centre of gravity, producing a nose-down restoring moment that pitches the aircraft naturally back towards trim.' },
+      { id: 'beta',  label: '+Beta (Sideslip)', title: 'Sideslip Disturbance (+Δβ)', sign: 'Cn_β > 0, Cl_β < 0 · VERIFIED PASS', outcome: 'Weathercock Yaw & Self-Levelling Roll', arrow: 'M372,96 L296,96', msg: 'Crossflow pushes the twin vertical fins aft of the CG, weathercocking the nose into the relative wind while dihedral gently levels the wings.' },
+      { id: 'q',     label: '+q (Pitch Rate)', title: 'Pitch-Rate Damping (+q)', sign: 'Cm_q < 0 · VERIFIED PASS', outcome: 'Opposes Pitching Motion', arrow: 'M292,50 Q340,94 292,134', msg: 'A nose-up pitch rate increases local angle of attack at the aft horizontal tail, creating strong aerodynamic resistance that damps pitch oscillations.' },
+      { id: 'p',     label: '+p (Roll Rate)', title: 'Roll-Rate Damping (+p)', sign: 'Cl_p < 0 · VERIFIED PASS', outcome: 'Opposes Rolling Motion', arrow: 'M158,128 Q230,52 302,128', msg: 'The downgoing wing sees a higher local angle of attack and the rising wing sees a lower one, generating natural roll damping.' },
+      { id: 'ele',   label: 'Elevator', title: 'Symmetric Elevator Input (+δe)', sign: 'Cm_δe < 0 · VERIFIED PASS', outcome: 'Clean Pitch Trim Authority', arrow: 'M356,92 L392,130', msg: 'Deflecting the horizontal tail trailing edge alters tail lift at the rear moment arm, providing predictable longitudinal trim and pitch authority.' },
+      { id: 'ail',   label: 'Aileron', title: 'Differential Aileron Input (+δa)', sign: 'Cl_δa < 0 · VERIFIED PASS', outcome: 'Clean Roll Authority', arrow: 'M135,96 L135,54 M325,96 L325,138', msg: 'Differential trailing-edge wing deflections produce balanced roll torque across the span with well-behaved directional coupling.' },
+      { id: 'rud',   label: 'Rudder', title: 'Twin-Fin Rudder Input (+δr)', sign: 'Cn_δr < 0 · VERIFIED PASS', outcome: 'Directional Yaw Authority', arrow: 'M356,96 L356,142', msg: 'Symmetric deflection across the twin vertical-tail rudders delivers clean yaw authority for heading alignment and crosswind compensation.' }
+    ];
+
+    let activeRespId = 'alpha';
+    function renderResponses() {
+      document.getElementById('t3-resp-btns').innerHTML = RESPONSES.map(r => `
+        <button type="button" class="pill-btn ${r.id === activeRespId ? 'active' : ''}" data-r="${r.id}">${r.label}</button>
+      `).join('');
+      document.querySelectorAll('#t3-resp-btns .pill-btn').forEach(b => {
+        b.onclick = () => { activeRespId = b.dataset.r; renderResponses(); };
+      });
+      const r = RESPONSES.find(x => x.id === activeRespId);
+      document.getElementById('t3-svg-label').textContent = r.title;
+      document.getElementById('svg-resp').innerHTML = `
+        <defs>
+          <marker id="resp-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M1 1 L9 5 L1 9 z" fill="#B85D19"/>
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="460" height="185" fill="#FDFBF7"/>
+        <text x="16" y="24" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#2A654A">${r.sign}</text>
+        <!-- Simplified airframe datum -->
+        <line x1="92" y1="96" x2="364" y2="96" stroke="#44403C" stroke-width="5" stroke-linecap="round"/>
+        <polygon points="78,96 108,87 108,105" fill="#44403C"/>
+        <rect x="336" y="76" width="28" height="40" rx="4" fill="#EBF3F5" stroke="#1B4D5C" stroke-width="1.6"/>
+        <circle cx="204" cy="96" r="7.5" fill="#B85D19" stroke="#FDFBF7" stroke-width="2"/>
+        <text x="204" y="122" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#78716C">CG</text>
+        <path d="${r.arrow}" fill="none" stroke="#B85D19" stroke-width="3" stroke-linecap="round" marker-end="url(#resp-arr)"/>
+        <text x="230" y="166" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="600" fill="#1B4D5C">${r.outcome}</text>
+      `;
+      document.getElementById('t3-resp-desc').innerHTML = `<strong>${r.outcome}</strong>${r.msg}`;
+    }
+    renderResponses();
+
+    // ================= TAB 4: POST-STALL TREND WITH PRESETS & PLAY SWEEP =================
+    const STALL_PTS = [
+      [-90,0.00,1.25,'Post-Stall'],[-80,-0.22,1.23,'Post-Stall'],[-70,-0.42,1.14,'Post-Stall'],
+      [-60,-0.59,0.99,'Post-Stall'],[-50,-0.71,0.80,'Post-Stall'],[-40,-0.77,0.60,'Post-Stall'],
+      [-30,-0.79,0.40,'Post-Stall'],[-20,-0.84,0.24,'Post-Stall'],[-15,-0.92,0.18,'Post-Stall'],
+      [-10,-0.67,0.08,'Stall Blend'],[-4,-0.11,0.03,'Attached Cruise'],[0,0.27,0.03,'Attached Cruise'],
+      [4,0.64,0.05,'Attached Cruise'],[8,1.00,0.08,'Attached Cruise'],[10,1.18,0.10,'Attached Cruise'],
+      [12,1.36,0.12,'Attached Cruise'],[15,1.32,0.18,'Post-Stall'],[20,1.12,0.24,'Post-Stall'],
+      [30,0.96,0.40,'Post-Stall'],[40,0.87,0.60,'Post-Stall'],[50,0.77,0.80,'Post-Stall'],
+      [60,0.62,0.99,'Post-Stall'],[70,0.44,1.14,'Post-Stall'],[80,0.22,1.23,'Post-Stall'],
+      [90,0.00,1.25,'Post-Stall']
+    ];
+
+    const PRESETS = [
+      [0, '−90° Descent'], [8, '−15° Neg. Stall'], [12, '+4° Cruise'],
+      [15, '+12° Peak Lift'], [19, '+45° Transition'], [24, '+90° Hover']
+    ];
+    const slider = document.getElementById('aoa-slider');
+    const aoaOut = document.getElementById('aoa-readout');
+    const regBadge = document.getElementById('regime-badge');
+    const clChip = document.getElementById('cl-chip');
+    const cdChip = document.getElementById('cd-chip');
+    const playBtn = document.getElementById('t4-play');
+    let playTimer = null;
+
+    function renderPresets(activeIdx) {
+      document.getElementById('t4-presets').innerHTML = PRESETS.map(([idx, lbl]) => `
+        <button type="button" class="pill-btn ${idx === activeIdx ? 'active' : ''}" data-idx="${idx}">${lbl}</button>
+      `).join('');
+      document.querySelectorAll('#t4-presets .pill-btn').forEach(b => {
+        b.onclick = () => {
+          const idx = parseInt(b.dataset.idx, 10);
+          slider.value = idx;
+          updateStall(idx);
+        };
+      });
+    }
+
+    function renderAirfoil(aoa, cl, cd) {
+      const svg = document.getElementById('svg-airfoil');
+      const liftLen = Math.min(62, Math.abs(cl) * 42);
+      const dragLen = Math.min(58, cd * 44);
+      const liftDir = cl >= 0 ? -1 : 1;
+      svg.innerHTML = `
+        <rect x="0" y="0" width="320" height="220" fill="#FDFBF7"/>
+        <defs>
+          <marker id="af-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+            <path d="M1 1 L9 5 L1 9 z" fill="#94A3B8"/>
+          </marker>
+          <marker id="af-lift" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+            <path d="M1 1 L9 5 L1 9 z" fill="#1B4D5C"/>
+          </marker>
+          <marker id="af-drag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+            <path d="M1 1 L9 5 L1 9 z" fill="#B85D19"/>
+          </marker>
+        </defs>
+        <line x1="16" y1="68" x2="74" y2="68" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#af-flow)"/>
+        <line x1="16" y1="110" x2="74" y2="110" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#af-flow)"/>
+        <line x1="16" y1="152" x2="74" y2="152" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#af-flow)"/>
+        <text x="16" y="56" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#78716C">Flow V_inf →</text>
+        <line x1="90" y1="110" x2="230" y2="110" stroke="#DDD6C9" stroke-width="1" stroke-dasharray="4 4"/>
+        <g transform="translate(160, 110) rotate(${aoa})">
+          <path d="M -52 0 C -40 -14, -4 -14, 52 0 C 8 6, -34 10, -52 0 Z" fill="#EBF3F5" stroke="#1B4D5C" stroke-width="2"/>
+          <line x1="-52" y1="0" x2="52" y2="0" stroke="#1B4D5C" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.65"/>
+        </g>
+        <circle cx="160" cy="110" r="4" fill="#1C1917"/>
+        ${liftLen > 4 ? `<line x1="160" y1="110" x2="160" y2="${(110 + liftDir * liftLen).toFixed(1)}" stroke="#1B4D5C" stroke-width="2.4" marker-end="url(#af-lift)"/>
+        <text x="168" y="${(110 + liftDir * Math.max(18, liftLen)).toFixed(1)}" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#1B4D5C">Lift (L)</text>` : ''}
+        ${dragLen > 4 ? `<line x1="160" y1="110" x2="${(160 + dragLen).toFixed(1)}" y2="110" stroke="#B85D19" stroke-width="2.4" marker-end="url(#af-drag)"/>
+        <text x="${(166 + dragLen).toFixed(1)}" y="113" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#B85D19">Drag (D)</text>` : ''}
+      `;
+    }
+
+    function renderPolar(activeIdx) {
+      const svg = document.getElementById('svg-polar');
+      const W = 460, H = 220, ml = 42, mr = 14, mt = 16, mb = 30;
+      const pw = W - ml - mr, ph = H - mt - mb;
+      const x = a => ml + ((a + 90) / 180) * pw;
+      const y = v => mt + ((1.55 - v) / 2.65) * ph;
+
+      const ptsCl = STALL_PTS.map(p => `${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ');
+      const ptsCd = STALL_PTS.map(p => `${x(p[0]).toFixed(1)},${y(p[2]).toFixed(1)}`).join(' ');
+      const cur = STALL_PTS[activeIdx];
+      const cx = x(cur[0]);
+
+      svg.innerHTML = `
+        <rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="#FDFBF7" stroke="#DDD6C9"/>
+        <rect x="${x(-4).toFixed(1)}" y="${mt}" width="${(x(12) - x(-4)).toFixed(1)}" height="${ph}" fill="#ECF5F0"/>
+        <line x1="${ml}" y1="${y(0).toFixed(1)}" x2="${W - mr}" y2="${y(0).toFixed(1)}" stroke="#DDD6C9" stroke-width="1"/>
+        <line x1="${x(0).toFixed(1)}" y1="${mt}" x2="${x(0).toFixed(1)}" y2="${mt + ph}" stroke="#EAE3D7" stroke-width="1"/>
+        <polyline fill="none" stroke="#1B4D5C" stroke-width="2.2" points="${ptsCl}"/>
+        <polyline fill="none" stroke="#B85D19" stroke-width="2" points="${ptsCd}"/>
+        <line x1="${cx.toFixed(1)}" y1="${mt}" x2="${cx.toFixed(1)}" y2="${mt + ph}" stroke="#1C1917" stroke-width="1.2" stroke-dasharray="3 3"/>
+        <circle cx="${cx.toFixed(1)}" cy="${y(cur[1]).toFixed(1)}" r="4.5" fill="#1B4D5C" stroke="#FDFBF7" stroke-width="1.5"/>
+        <circle cx="${cx.toFixed(1)}" cy="${y(cur[2]).toFixed(1)}" r="4.5" fill="#B85D19" stroke="#FDFBF7" stroke-width="1.5"/>
+        <text x="${ml - 8}" y="${(y(1.0) + 3).toFixed(1)}" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#78716C">1.0</text>
+        <text x="${ml - 8}" y="${(y(0.0) + 3).toFixed(1)}" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#78716C">0.0</text>
+        <text x="${ml - 8}" y="${(y(-1.0) + 3).toFixed(1)}" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#78716C">-1.0</text>
+        <text x="${ml}" y="${H - 10}" text-anchor="start" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#78716C">-90°</text>
+        <text x="${x(0).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#78716C">0°</text>
+        <text x="${W - mr}" y="${H - 10}" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#78716C">+90°</text>
+        <line x1="${ml + 10}" y1="${mt + 12}" x2="${ml + 26}" y2="${mt + 12}" stroke="#1B4D5C" stroke-width="2.2"/>
+        <text x="${ml + 32}" y="${mt + 15}" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#1C1917">CL</text>
+        <line x1="${ml + 58}" y1="${mt + 12}" x2="${ml + 74}" y2="${mt + 12}" stroke="#B85D19" stroke-width="2"/>
+        <text x="${ml + 80}" y="${mt + 15}" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#1C1917">CD</text>
+      `;
+
+      svg.onclick = ev => {
+        const rect = svg.getBoundingClientRect();
+        const xSvg = ((ev.clientX - rect.left) / rect.width) * W;
+        const aoaClick = ((xSvg - ml) / pw) * 180 - 90;
+        let bestIdx = 0, bestDist = Infinity;
+        STALL_PTS.forEach((p, i) => {
+          const d = Math.abs(p[0] - aoaClick);
+          if (d < bestDist) { bestDist = d; bestIdx = i; }
+        });
+        slider.value = bestIdx;
+        updateStall(bestIdx);
+      };
+    }
+
+    function updateStall(idx) {
+      const [aoa, cl, cd, reg] = STALL_PTS[idx];
+      aoaOut.textContent = `α = ${aoa > 0 ? '+' : ''}${aoa}°`;
+      regBadge.textContent = reg;
+      regBadge.className = 'badge ' + (reg === 'Attached Cruise' ? 'badge-forest' : reg === 'Stall Blend' ? 'badge-ochre' : 'badge-teal');
+      clChip.textContent = `CL ≈ ${cl >= 0 ? '+' : ''}${cl.toFixed(2)}`;
+      cdChip.textContent = `CD ≈ ${cd.toFixed(2)}`;
+      renderPresets(idx);
+      renderAirfoil(aoa, cl, cd);
+      renderPolar(idx);
+    }
+
+    slider.addEventListener('input', e => updateStall(parseInt(e.target.value, 10)));
+    playBtn.addEventListener('click', () => {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+        playBtn.textContent = 'Play Sweep';
+        playBtn.classList.remove('active');
+      } else {
+        playBtn.textContent = 'Pause';
+        playBtn.classList.add('active');
+        playTimer = setInterval(() => {
+          const next = (parseInt(slider.value, 10) + 1) % STALL_PTS.length;
+          slider.value = next;
+          updateStall(next);
+        }, 420);
+      }
+    });
+    updateStall(12); // +4 deg cruise default
+  </script>
+</body>
+</html>

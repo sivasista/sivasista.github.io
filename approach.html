@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering Approach — Siva Sista</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B4D5C'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='600' fill='%23FDFBF7'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-name">Siva Sista</span>
+        <span class="brand-sub">Aerospace Systems &amp; Simulation</span>
+      </div>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="project.html">Project</a>
+        <a href="approach.html" class="active">Approach</a>
+        <a href="background.html">Background</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="prose">
+        <div class="kicker">Methodology Overview</div>
+        <h1>Engineering Approach: V-Model</h1>
+        <p class="lead">
+          I combine established systems engineering frameworks (ISO/IEC/IEEE 15288, ARP4754A principles) and open modelling standards (SysML v2, FMI/FMU) with AI-assisted workflow automation and deterministic pass/fail checks — keeping human engineering review at every gate.
+        </p>
+      </section>
+
+      <figure class="diagram-frame">
+        <svg viewBox="0 0 900 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Automated V-model and digital twin verification flow-chart">
+          <defs>
+            <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#1B4D5C" />
+            </marker>
+            <marker id="arr-ochre" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1 L 9 5 L 1 9 z" fill="#B85D19" />
+            </marker>
+          </defs>
+
+          <!-- Subtle background -->
+          <rect x="0" y="0" width="900" height="410" rx="4" fill="#FDFBF7" />
+
+          <!-- Column Guide Labels -->
+          <text x="150" y="28" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#1B4D5C">DEFINITION &amp; ARCHITECTURE</text>
+          <text x="750" y="28" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#B85D19">TESTS, VERIFICATION &amp; VALIDATION</text>
+
+          <!-- Horizontal Dashed Traceability Bridges -->
+          <line x1="286" y1="80" x2="614" y2="80" stroke="#A8A29E" stroke-width="1.3" stroke-dasharray="5 5" />
+          <rect x="378" y="68" width="144" height="22" rx="11" fill="#F0EAE0" stroke="#DDD6C9" />
+          <text x="450" y="83" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#44403C">Compliance Traceability</text>
+
+          <line x1="326" y1="162" x2="574" y2="162" stroke="#A8A29E" stroke-width="1.3" stroke-dasharray="5 5" />
+          <rect x="380" y="150" width="140" height="22" rx="11" fill="#F0EAE0" stroke="#DDD6C9" />
+          <text x="450" y="165" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#44403C">ICD &amp; Margin Checks</text>
+
+          <line x1="366" y1="244" x2="534" y2="244" stroke="#A8A29E" stroke-width="1.3" stroke-dasharray="5 5" />
+          <rect x="394" y="232" width="112" height="22" rx="11" fill="#F0EAE0" stroke="#DDD6C9" />
+          <text x="450" y="247" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#44403C">Design-to-Test</text>
+
+          <!-- V-Shape Flow Arrows (Left Wing Down) -->
+          <path d="M 150 112 L 150 124 Q 150 130 156 130 L 182 130 Q 190 130 190 134" fill="none" stroke="#1B4D5C" stroke-width="1.8" marker-end="url(#arr-teal)" />
+          <path d="M 190 194 L 190 206 Q 190 212 196 212 L 222 212 Q 230 212 230 216" fill="none" stroke="#1B4D5C" stroke-width="1.8" marker-end="url(#arr-teal)" />
+          <path d="M 230 276 L 230 306 Q 230 314 238 314 L 306 314" fill="none" stroke="#1B4D5C" stroke-width="1.8" marker-end="url(#arr-teal)" />
+
+          <!-- V-Shape Flow Arrows (Right Wing Up) -->
+          <path d="M 590 314 L 662 314 Q 670 314 670 306 L 670 280" fill="none" stroke="#B85D19" stroke-width="1.8" marker-end="url(#arr-ochre)" />
+          <path d="M 670 214 L 670 212 Q 670 212 676 212 L 702 212 Q 710 212 710 206 L 710 198" fill="none" stroke="#B85D19" stroke-width="1.8" marker-end="url(#arr-ochre)" />
+          <path d="M 710 132 L 710 130 Q 710 130 716 130 L 742 130 Q 750 130 750 124 L 750 116" fill="none" stroke="#B85D19" stroke-width="1.8" marker-end="url(#arr-ochre)" />
+
+          <!-- Left Boxes (01, 02, 03) -->
+          <g>
+            <rect x="24" y="48" width="262" height="64" rx="5" fill="#FDFBF7" stroke="#1B4D5C" stroke-width="1.5" />
+            <rect x="24" y="48" width="6" height="64" rx="2" fill="#1B4D5C" />
+            <text x="42" y="72" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#1B4D5C">01 · REQUIREMENTS</text>
+            <text x="42" y="90" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">Mission &amp; System Requirements</text>
+            <text x="42" y="104" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#78716C">Operational envelope &amp; safety constraints</text>
+          </g>
+
+          <g>
+            <rect x="64" y="130" width="262" height="64" rx="5" fill="#FDFBF7" stroke="#1B4D5C" stroke-width="1.5" />
+            <rect x="64" y="130" width="6" height="64" rx="2" fill="#1B4D5C" />
+            <text x="82" y="154" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#1B4D5C">02 · ARCHITECTURE</text>
+            <text x="82" y="172" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">System Architecture (SysML v2)</text>
+            <text x="82" y="186" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#78716C">Interfaces, functions &amp; requirement links</text>
+          </g>
+
+          <g>
+            <rect x="104" y="212" width="262" height="64" rx="5" fill="#FDFBF7" stroke="#1B4D5C" stroke-width="1.5" />
+            <rect x="104" y="212" width="6" height="64" rx="2" fill="#1B4D5C" />
+            <text x="122" y="236" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#1B4D5C">03 · DESIGN DEFINITION</text>
+            <text x="122" y="254" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">Parametric Aero &amp; Mechanism Sizing</text>
+            <text x="122" y="268" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#78716C">Verified polars, mass &amp; inertia properties</text>
+          </g>
+
+          <!-- Bottom Vertex (04) -->
+          <g>
+            <rect x="310" y="280" width="280" height="68" rx="6" fill="#EBF3F5" stroke="#1B4D5C" stroke-width="2" />
+            <text x="450" y="304" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#1B4D5C">04 · EXECUTABLE DIGITAL TWIN</text>
+            <text x="450" y="322" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="700" fill="#1C1917">Coupled 6-DOF Multibody Twin (FMI / FMU)</text>
+            <text x="450" y="337" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#44403C">Tool-agnostic co-simulation plant</text>
+          </g>
+
+          <!-- Right Boxes (05, 06, 07) -->
+          <g>
+            <rect x="534" y="212" width="262" height="64" rx="5" fill="#FDFBF7" stroke="#B85D19" stroke-width="1.5" />
+            <rect x="790" y="212" width="6" height="64" rx="2" fill="#B85D19" />
+            <text x="550" y="236" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#B85D19">05 · SIMULATION TESTS</text>
+            <text x="550" y="254" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">Fault-Injection &amp; Envelope Tests</text>
+            <text x="550" y="268" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#78716C">Actuator jams, disturbances &amp; sweeps</text>
+          </g>
+
+          <g>
+            <rect x="574" y="130" width="262" height="64" rx="5" fill="#FDFBF7" stroke="#B85D19" stroke-width="1.5" />
+            <rect x="830" y="130" width="6" height="64" rx="2" fill="#B85D19" />
+            <text x="590" y="154" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#B85D19">06 · SYSTEM VERIFICATION</text>
+            <text x="590" y="172" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">Deterministic Verification Gates</text>
+            <text x="590" y="186" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#78716C">Convergence, interface &amp; margin checks</text>
+          </g>
+
+          <g>
+            <rect x="614" y="48" width="262" height="64" rx="5" fill="#FBF1E8" stroke="#B85D19" stroke-width="1.5" />
+            <rect x="870" y="48" width="6" height="64" rx="2" fill="#B85D19" />
+            <text x="630" y="72" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#B85D19">07 · SYSTEM VALIDATION</text>
+            <text x="630" y="90" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">Validation &amp; Design-FMEA Evidence</text>
+            <text x="630" y="104" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#78716C">Mission compliance &amp; safety record</text>
+          </g>
+
+          <!-- Foundation Strip -->
+          <rect x="24" y="366" width="852" height="30" rx="4" fill="#F0EAE0" stroke="#DDD6C9" />
+          <text x="450" y="385" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="500" fill="#44403C">
+            AI-Assisted Workflow Automation   ·   Deterministic Pass/Fail Gates   ·   Human Engineering Review
+          </text>
+        </svg>
+        <figcaption class="diagram-caption">
+          Fig. A1 — Overview of the recursive V-model verification pipeline, linking system requirements through executable digital twins to traceable Design-FMEA evidence.
+        </figcaption>
+      </figure>
+
+      <section style="margin-top: 8px;">
+        <div class="kicker">Model-Based Systems Engineering</div>
+        <h2 style="margin-top: 0;">Five Pillars of the System Model</h2>
+        <div class="pillars-grid" aria-label="Five pillars of MBSE">
+          <div class="pillar">
+            <div class="pillar-num">01 · REQUIREMENTS</div>
+            <h3>Requirements</h3>
+            <p>Captures mission needs, operational envelopes, and safety limits as verifiable statements traced directly to downstream analyses.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">02 · STRUCTURE</div>
+            <h3>Structure</h3>
+            <p>Decomposes the aircraft into logical and physical subsystems with explicit mechanical, power, signal, and data interfaces.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">03 · BEHAVIOUR</div>
+            <h3>Behaviour</h3>
+            <p>Defines operational modes, nominal functions, state transitions, and fault-handling sequences across flight phases.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">04 · PARAMETERS</div>
+            <h3>Parameters</h3>
+            <p>Binds mass properties, aerodynamic polars, actuator torque limits, and performance constraints to repeatable physics calculations.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">05 · SAFETY &amp; RELIABILITY</div>
+            <h3>Safety &amp; Reliability</h3>
+            <p>Embeds hazard assessment, failure modes, and Design-FMEA traceability inside the system model rather than treating safety as a late add-on.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="note-footer">
+        <span style="color: var(--ink-muted);">See this workflow applied across the project tasks.</span>
+        <a class="action-link" href="project.html">View Project Tasks →</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Siva Sista · Magdeburg, Germany</span>
+      <div class="footer-links">
+        <a href="https://de.linkedin.com/in/siva-sista" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <span>Personal Engineering Portfolio</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
