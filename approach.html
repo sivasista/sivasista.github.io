@@ -34,112 +34,148 @@
       </section>
 
       <figure class="diagram-frame">
-        <svg viewBox="0 0 900 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Automated V-model and digital twin verification flow-chart">
+        <svg viewBox="0 0 924 468" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Recursive V-model and executable digital twin verification flow-chart">
           <defs>
-            <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-              <path d="M 1 1 L 9 5 L 1 9 z" fill="#1B4D5C" />
+            <!-- Seamless arrowheads (shaft terminates cleanly inside head) -->
+            <marker id="arr-teal" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M 0 1 L 9.5 5 L 0 9 Z" fill="#1B4D5C" />
             </marker>
-            <marker id="arr-ochre" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 1 1 L 9 5 L 1 9 z" fill="#B85D19" />
+            <marker id="arr-ochre" viewBox="0 0 10 10" refX="6.5" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M 0 1 L 9.5 5 L 0 9 Z" fill="#B85D19" />
             </marker>
+
+            <!-- Reusable V-model silhouette for recursive stacked layers -->
+            <g id="v-ghost-layer">
+              <path d="M 155 98 L 195 188 L 235 278 L 235 368 L 450 368 L 665 368 L 665 278 L 705 188 L 745 98" fill="none" stroke-width="1.2" stroke-linejoin="round" />
+              <rect x="24"  y="66"  width="262" height="64" rx="5" stroke-width="1.1" />
+              <rect x="64"  y="156" width="262" height="64" rx="5" stroke-width="1.1" />
+              <rect x="104" y="246" width="262" height="64" rx="5" stroke-width="1.1" />
+              <rect x="310" y="334" width="280" height="68" rx="6" stroke-width="1.2" />
+              <rect x="534" y="246" width="262" height="64" rx="5" stroke-width="1.1" />
+              <rect x="574" y="156" width="262" height="64" rx="5" stroke-width="1.1" />
+              <rect x="614" y="66"  width="262" height="64" rx="5" stroke-width="1.1" />
+            </g>
+
+            <!-- Compact corner iteration ("refresh") loop icon -->
+            <g id="iter-loop" fill="none" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M -4.76 -2.75 A 5.5 5.5 0 0 1 5.31 -1.42" />
+              <path d="M 3.3 -2.9 L 5.31 -1.42 L 5.9 -3.8" />
+              <path d="M 4.76 2.75 A 5.5 5.5 0 0 1 -5.31 1.42" />
+              <path d="M -3.3 2.9 L -5.31 1.42 L -5.9 3.8" />
+            </g>
           </defs>
 
           <!-- Subtle background -->
-          <rect x="0" y="0" width="900" height="410" rx="4" fill="#FDFBF7" />
+          <rect x="0" y="0" width="924" height="468" rx="4" fill="#FDFBF7" />
 
           <!-- Column Guide Labels -->
-          <text x="150" y="28" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#1B4D5C">DEFINITION &amp; ARCHITECTURE</text>
-          <text x="750" y="28" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#B85D19">TESTS, VERIFICATION &amp; VALIDATION</text>
+          <text x="155" y="28" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#1B4D5C">DEFINITION &amp; ARCHITECTURE</text>
+          <text x="745" y="28" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#B85D19">TESTS, VERIFICATION &amp; VALIDATION</text>
+
+          <!-- Recursive Stacked V-Model Shadows -->
+          <use href="#v-ghost-layer" transform="translate(24, -18)" fill="#F3EEE5" stroke="#DED6C9" />
+          <use href="#v-ghost-layer" transform="translate(12, -9)"  fill="#F7F3EB" stroke="#CBC2B3" />
 
           <!-- Horizontal Dashed Traceability Bridges -->
-          <line x1="286" y1="80" x2="614" y2="80" stroke="#A8A29E" stroke-width="1.3" stroke-dasharray="5 5" />
-          <rect x="378" y="68" width="144" height="22" rx="11" fill="#F0EAE0" stroke="#DDD6C9" />
-          <text x="450" y="83" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#44403C">Compliance Traceability</text>
+          <line x1="286" y1="98" x2="614" y2="98" stroke="#A8A29E" stroke-width="1.3" stroke-dasharray="5 5" />
+          <rect x="378" y="87" width="144" height="22" rx="11" fill="#F0EAE0" stroke="#DDD6C9" />
+          <text x="450" y="102" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#44403C">Compliance Traceability</text>
 
-          <line x1="326" y1="162" x2="574" y2="162" stroke="#A8A29E" stroke-width="1.3" stroke-dasharray="5 5" />
-          <rect x="380" y="150" width="140" height="22" rx="11" fill="#F0EAE0" stroke="#DDD6C9" />
-          <text x="450" y="165" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#44403C">ICD &amp; Margin Checks</text>
+          <line x1="326" y1="188" x2="574" y2="188" stroke="#A8A29E" stroke-width="1.3" stroke-dasharray="5 5" />
+          <rect x="380" y="177" width="140" height="22" rx="11" fill="#F0EAE0" stroke="#DDD6C9" />
+          <text x="450" y="192" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#44403C">ICD &amp; Margin Checks</text>
 
-          <line x1="366" y1="244" x2="534" y2="244" stroke="#A8A29E" stroke-width="1.3" stroke-dasharray="5 5" />
-          <rect x="394" y="232" width="112" height="22" rx="11" fill="#F0EAE0" stroke="#DDD6C9" />
-          <text x="450" y="247" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#44403C">Design-to-Test</text>
+          <line x1="366" y1="278" x2="534" y2="278" stroke="#A8A29E" stroke-width="1.3" stroke-dasharray="5 5" />
+          <rect x="394" y="267" width="112" height="22" rx="11" fill="#F0EAE0" stroke="#DDD6C9" />
+          <text x="450" y="282" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#44403C">Design-to-Test</text>
 
-          <!-- V-Shape Flow Arrows (Left Wing Down) -->
-          <path d="M 150 112 L 150 124 Q 150 130 156 130 L 182 130 Q 190 130 190 134" fill="none" stroke="#1B4D5C" stroke-width="1.8" marker-end="url(#arr-teal)" />
-          <path d="M 190 194 L 190 206 Q 190 212 196 212 L 222 212 Q 230 212 230 216" fill="none" stroke="#1B4D5C" stroke-width="1.8" marker-end="url(#arr-teal)" />
-          <path d="M 230 276 L 230 306 Q 230 314 238 314 L 306 314" fill="none" stroke="#1B4D5C" stroke-width="1.8" marker-end="url(#arr-teal)" />
-
-          <!-- V-Shape Flow Arrows (Right Wing Up) -->
-          <path d="M 590 314 L 662 314 Q 670 314 670 306 L 670 280" fill="none" stroke="#B85D19" stroke-width="1.8" marker-end="url(#arr-ochre)" />
-          <path d="M 670 214 L 670 212 Q 670 212 676 212 L 702 212 Q 710 212 710 206 L 710 198" fill="none" stroke="#B85D19" stroke-width="1.8" marker-end="url(#arr-ochre)" />
-          <path d="M 710 132 L 710 130 Q 710 130 716 130 L 742 130 Q 750 130 750 124 L 750 116" fill="none" stroke="#B85D19" stroke-width="1.8" marker-end="url(#arr-ochre)" />
-
-          <!-- Left Boxes (01, 02, 03) -->
+          <!-- Foreground Left Boxes (01, 02, 03) — Uniform Teal Style -->
           <g>
-            <rect x="24" y="48" width="262" height="64" rx="5" fill="#FDFBF7" stroke="#1B4D5C" stroke-width="1.5" />
-            <rect x="24" y="48" width="6" height="64" rx="2" fill="#1B4D5C" />
-            <text x="42" y="72" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#1B4D5C">01 · REQUIREMENTS</text>
-            <text x="42" y="90" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">Mission &amp; System Requirements</text>
-            <text x="42" y="104" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#78716C">Operational envelope &amp; safety constraints</text>
+            <rect x="24" y="66" width="262" height="64" rx="5" fill="#FDFBF7" stroke="#1B4D5C" stroke-width="1.6" />
+            <rect x="24" y="66" width="6" height="64" rx="2" fill="#1B4D5C" />
+            <text x="42" y="90" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#1B4D5C">01 · REQUIREMENTS</text>
+            <text x="42" y="108" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">Mission &amp; System Requirements</text>
+            <text x="42" y="122" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#78716C">Operational envelope &amp; safety constraints</text>
           </g>
 
           <g>
-            <rect x="64" y="130" width="262" height="64" rx="5" fill="#FDFBF7" stroke="#1B4D5C" stroke-width="1.5" />
-            <rect x="64" y="130" width="6" height="64" rx="2" fill="#1B4D5C" />
-            <text x="82" y="154" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#1B4D5C">02 · ARCHITECTURE</text>
-            <text x="82" y="172" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">System Architecture (SysML v2)</text>
-            <text x="82" y="186" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#78716C">Interfaces, functions &amp; requirement links</text>
+            <rect x="64" y="156" width="262" height="64" rx="5" fill="#FDFBF7" stroke="#1B4D5C" stroke-width="1.6" />
+            <rect x="64" y="156" width="6" height="64" rx="2" fill="#1B4D5C" />
+            <text x="82" y="180" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#1B4D5C">02 · ARCHITECTURE</text>
+            <text x="82" y="198" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">System Architecture (SysML v2)</text>
+            <text x="82" y="212" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#78716C">Interfaces, functions &amp; requirement links</text>
+            <use href="#iter-loop" transform="translate(310, 172)" stroke="#1B4D5C" opacity="0.72">
+              <title>Iterative refinement</title>
+            </use>
           </g>
 
           <g>
-            <rect x="104" y="212" width="262" height="64" rx="5" fill="#FDFBF7" stroke="#1B4D5C" stroke-width="1.5" />
-            <rect x="104" y="212" width="6" height="64" rx="2" fill="#1B4D5C" />
-            <text x="122" y="236" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#1B4D5C">03 · DESIGN DEFINITION</text>
-            <text x="122" y="254" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">Parametric Aero &amp; Mechanism Sizing</text>
-            <text x="122" y="268" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#78716C">Verified polars, mass &amp; inertia properties</text>
+            <rect x="104" y="246" width="262" height="64" rx="5" fill="#FDFBF7" stroke="#1B4D5C" stroke-width="1.6" />
+            <rect x="104" y="246" width="6" height="64" rx="2" fill="#1B4D5C" />
+            <text x="122" y="270" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#1B4D5C">03 · DESIGN DEFINITION</text>
+            <text x="122" y="288" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">Aerodynamics &amp; Parametric CAD</text>
+            <text x="122" y="302" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#78716C">Polars, kinematics &amp; mass properties</text>
+            <use href="#iter-loop" transform="translate(350, 262)" stroke="#1B4D5C" opacity="0.72">
+              <title>Iterative refinement</title>
+            </use>
           </g>
 
-          <!-- Bottom Vertex (04) -->
+          <!-- Bottom Pivot Vertex (04) — Distinct Forest Green -->
           <g>
-            <rect x="310" y="280" width="280" height="68" rx="6" fill="#EBF3F5" stroke="#1B4D5C" stroke-width="2" />
-            <text x="450" y="304" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#1B4D5C">04 · EXECUTABLE DIGITAL TWIN</text>
-            <text x="450" y="322" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="700" fill="#1C1917">Coupled 6-DOF Multibody Twin (FMI / FMU)</text>
-            <text x="450" y="337" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#44403C">Tool-agnostic co-simulation plant</text>
+            <rect x="310" y="334" width="280" height="68" rx="6" fill="#ECF5F0" stroke="#2A654A" stroke-width="2" />
+            <text x="450" y="358" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#2A654A">04 · EXECUTABLE DIGITAL TWIN</text>
+            <text x="450" y="376" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="700" fill="#1C1917">Coupled 6-DOF Multibody Twin (FMI / FMU)</text>
+            <text x="450" y="391" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#44403C">Tool-agnostic co-simulation plant</text>
+            <use href="#iter-loop" transform="translate(574, 350)" stroke="#2A654A" opacity="0.78">
+              <title>Iterative refinement</title>
+            </use>
           </g>
 
-          <!-- Right Boxes (05, 06, 07) -->
+          <!-- Foreground Right Boxes (05, 06, 07) — Uniform Ochre Style -->
           <g>
-            <rect x="534" y="212" width="262" height="64" rx="5" fill="#FDFBF7" stroke="#B85D19" stroke-width="1.5" />
-            <rect x="790" y="212" width="6" height="64" rx="2" fill="#B85D19" />
-            <text x="550" y="236" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#B85D19">05 · SIMULATION TESTS</text>
-            <text x="550" y="254" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">Fault-Injection &amp; Envelope Tests</text>
-            <text x="550" y="268" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#78716C">Actuator jams, disturbances &amp; sweeps</text>
-          </g>
-
-          <g>
-            <rect x="574" y="130" width="262" height="64" rx="5" fill="#FDFBF7" stroke="#B85D19" stroke-width="1.5" />
-            <rect x="830" y="130" width="6" height="64" rx="2" fill="#B85D19" />
-            <text x="590" y="154" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#B85D19">06 · SYSTEM VERIFICATION</text>
-            <text x="590" y="172" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">Deterministic Verification Gates</text>
-            <text x="590" y="186" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#78716C">Convergence, interface &amp; margin checks</text>
+            <rect x="534" y="246" width="262" height="64" rx="5" fill="#FDFBF7" stroke="#B85D19" stroke-width="1.6" />
+            <rect x="790" y="246" width="6" height="64" rx="2" fill="#B85D19" />
+            <text x="550" y="270" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#B85D19">05 · SIMULATION TESTS</text>
+            <text x="550" y="288" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">Fault-Injection &amp; Envelope Tests</text>
+            <text x="550" y="302" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#78716C">Actuator jams, disturbances &amp; sweeps</text>
+            <use href="#iter-loop" transform="translate(774, 262)" stroke="#B85D19" opacity="0.72">
+              <title>Iterative refinement</title>
+            </use>
           </g>
 
           <g>
-            <rect x="614" y="48" width="262" height="64" rx="5" fill="#FBF1E8" stroke="#B85D19" stroke-width="1.5" />
-            <rect x="870" y="48" width="6" height="64" rx="2" fill="#B85D19" />
-            <text x="630" y="72" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#B85D19">07 · SYSTEM VALIDATION</text>
-            <text x="630" y="90" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">Validation &amp; Design-FMEA Evidence</text>
-            <text x="630" y="104" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#78716C">Mission compliance &amp; safety record</text>
+            <rect x="574" y="156" width="262" height="64" rx="5" fill="#FDFBF7" stroke="#B85D19" stroke-width="1.6" />
+            <rect x="830" y="156" width="6" height="64" rx="2" fill="#B85D19" />
+            <text x="590" y="180" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#B85D19">06 · SYSTEM VERIFICATION</text>
+            <text x="590" y="198" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">Deterministic Verification Gates</text>
+            <text x="590" y="212" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#78716C">Convergence, interface &amp; margin checks</text>
           </g>
+
+          <g>
+            <rect x="614" y="66" width="262" height="64" rx="5" fill="#FDFBF7" stroke="#B85D19" stroke-width="1.6" />
+            <rect x="870" y="66" width="6" height="64" rx="2" fill="#B85D19" />
+            <text x="630" y="90" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#B85D19">07 · SYSTEM VALIDATION</text>
+            <text x="630" y="108" font-family="'Plus Jakarta Sans', sans-serif" font-size="12.5" font-weight="600" fill="#1C1917">Validation &amp; Design-FMEA Evidence</text>
+            <text x="630" y="122" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" fill="#78716C">Mission compliance &amp; safety record</text>
+          </g>
+
+          <!-- V-Shape Flow Arrows (Drawn Above Shadows & Boxes for Crisp Joins) -->
+          <path d="M 155 130 L 155 152" fill="none" stroke="#1B4D5C" stroke-width="2" marker-end="url(#arr-teal)" />
+          <path d="M 195 220 L 195 242" fill="none" stroke="#1B4D5C" stroke-width="2" marker-end="url(#arr-teal)" />
+          <path d="M 235 310 L 235 360 Q 235 368 243 368 L 306 368" fill="none" stroke="#1B4D5C" stroke-width="2" marker-end="url(#arr-teal)" />
+
+          <path d="M 590 368 L 657 368 Q 665 368 665 360 L 665 314" fill="none" stroke="#B85D19" stroke-width="2" marker-end="url(#arr-ochre)" />
+          <path d="M 705 246 L 705 224" fill="none" stroke="#B85D19" stroke-width="2" marker-end="url(#arr-ochre)" />
+          <path d="M 745 156 L 745 134" fill="none" stroke="#B85D19" stroke-width="2" marker-end="url(#arr-ochre)" />
 
           <!-- Foundation Strip -->
-          <rect x="24" y="366" width="852" height="30" rx="4" fill="#F0EAE0" stroke="#DDD6C9" />
-          <text x="450" y="385" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="500" fill="#44403C">
+          <rect x="24" y="422" width="852" height="30" rx="4" fill="#F0EAE0" stroke="#DDD6C9" />
+          <text x="450" y="441" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="500" fill="#44403C">
             AI-Assisted Workflow Automation   ·   Deterministic Pass/Fail Gates   ·   Human Engineering Review
           </text>
         </svg>
         <figcaption class="diagram-caption">
-          Fig. A1 — Overview of the recursive V-model verification pipeline, linking system requirements through executable digital twins to traceable Design-FMEA evidence.
+          Overview of the recursive V-model verification pipeline, linking system requirements through executable digital twins to traceable Design-FMEA evidence. Stacked layers represent system-to-subsystem recursion; corner loops mark iterative refinement stages.
         </figcaption>
       </figure>
 
