@@ -320,10 +320,23 @@
         paths += `<path d="${d}" fill="${c.color}" opacity="${idx === activeDragIdx ? 1 : 0.78}" stroke="#FDFBF7" stroke-width="2" style="cursor:pointer;transition:opacity 0.12s;" data-idx="${idx}"/>`;
       });
       const sel = DRAG_PARTS[activeDragIdx];
-      svgD.innerHTML = paths + `
-        <text x="${cx}" y="${cy - 8}" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600" fill="#44403C">${sel.name}</text>
-        <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="17" font-weight="600" fill="#1C1917">${sel.pct.toFixed(1)}%</text>
-      `;
+      let donutLabelSvg;
+      if (sel.name.length > 13) {
+        const sp = sel.name.lastIndexOf(' ');
+        const line1 = sel.name.slice(0, sp);
+        const line2 = sel.name.slice(sp + 1);
+        donutLabelSvg = `
+          <text x="${cx}" y="${cy - 17}" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="600" fill="#44403C">${line1}</text>
+          <text x="${cx}" y="${cy - 5}" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.5" font-weight="600" fill="#44403C">${line2}</text>
+          <text x="${cx}" y="${cy + 16}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="16.5" font-weight="600" fill="#1C1917">${sel.pct.toFixed(1)}%</text>
+        `;
+      } else {
+        donutLabelSvg = `
+          <text x="${cx}" y="${cy - 8}" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600" fill="#44403C">${sel.name}</text>
+          <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="17" font-weight="600" fill="#1C1917">${sel.pct.toFixed(1)}%</text>
+        `;
+      }
+      svgD.innerHTML = paths + donutLabelSvg;
 
       const colOf = id => {
         const idx = DRAG_PARTS.findIndex(c => c.id === id);
@@ -591,9 +604,9 @@
         overlay: `
           <path d="M 276.8,143.0 A 54,54 0 0,1 183.2,143.0" fill="none" stroke="#64748B" stroke-width="2.2" stroke-dasharray="5 3" stroke-linecap="round" marker-end="url(#resp-arr-in)"/>
           <text x="230" y="182" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" fill="#64748B">+p (roll right)</text>
-          <line x1="112" y1="115" x2="112" y2="155" stroke="#B85D19" stroke-width="2.6" marker-end="url(#resp-arr)"/>
+          <line x1="112" y1="113" x2="112" y2="154" stroke="#B85D19" stroke-width="2.6" marker-end="url(#resp-arr)"/>
           <text x="112" y="169" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600" fill="#B85D19">−ΔL</text>
-          <line x1="348" y1="110" x2="348" y2="70" stroke="#B85D19" stroke-width="2.6" marker-end="url(#resp-arr)"/>
+          <line x1="348" y1="109" x2="348" y2="68" stroke="#B85D19" stroke-width="2.6" marker-end="url(#resp-arr)"/>
           <text x="348" y="62" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600" fill="#B85D19">+ΔL</text>
           <path d="M 276.8,89.0 A 54,54 0 0,0 183.2,89.0" fill="none" stroke="#B85D19" stroke-width="2.8" stroke-linecap="round" marker-end="url(#resp-arr)"/>
           <text x="230" y="54" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600" fill="#B85D19">−L (damping)</text>
@@ -612,7 +625,7 @@
           <line x1="374" y1="113" x2="400" y2="113" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3 3"/>
           <line x1="374" y1="113" x2="397" y2="127" stroke="#1B4D5C" stroke-width="4" stroke-linecap="round"/>
           <path d="M 393,113 A 19,19 0 0,1 390,122.5" fill="none" stroke="#1B4D5C" stroke-width="1.2"/>
-          <text x="401" y="136" text-anchor="start" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600" fill="#1B4D5C">+δe (TE ↓)</text>
+          <text x="442" y="146" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600" fill="#1B4D5C">+δe (TE ↓)</text>
           <line x1="358" y1="110" x2="358" y2="68" stroke="#B85D19" stroke-width="2.6" marker-end="url(#resp-arr)"/>
           <text x="358" y="60" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600" fill="#B85D19">+ΔL_tail</text>
           <path d="M 117.4,75.8 A 102,102 0 0,0 117.4,152.2" fill="none" stroke="#B85D19" stroke-width="2.8" stroke-linecap="round" marker-end="url(#resp-arr)"/>
@@ -629,11 +642,11 @@
         view: 'rear',
         kind: 'ctrl',
         overlay: `
-          <line x1="94" y1="115" x2="132" y2="113" stroke="#1B4D5C" stroke-width="4.5" stroke-linecap="round"/>
-          <line x1="328" y1="113" x2="366" y2="115" stroke="#1B4D5C" stroke-width="4.5" stroke-linecap="round"/>
-          <line x1="112" y1="115" x2="112" y2="156" stroke="#B85D19" stroke-width="2.6" marker-end="url(#resp-arr)"/>
+          <line x1="94" y1="110.5" x2="132" y2="112.7" stroke="#1B4D5C" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="328" y1="112.7" x2="366" y2="110.5" stroke="#1B4D5C" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="112" y1="113" x2="112" y2="155" stroke="#B85D19" stroke-width="2.6" marker-end="url(#resp-arr)"/>
           <text x="112" y="170" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600" fill="#B85D19">−ΔL (TE ↑)</text>
-          <line x1="348" y1="110" x2="348" y2="69" stroke="#B85D19" stroke-width="2.6" marker-end="url(#resp-arr)"/>
+          <line x1="348" y1="109" x2="348" y2="68" stroke="#B85D19" stroke-width="2.6" marker-end="url(#resp-arr)"/>
           <text x="348" y="61" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600" fill="#B85D19">+ΔL (TE ↓)</text>
           <path d="M 276.8,89.0 A 54,54 0 0,0 183.2,89.0" fill="none" stroke="#B85D19" stroke-width="2.8" stroke-linecap="round" marker-end="url(#resp-arr)"/>
           <text x="230" y="54" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="600" fill="#B85D19">−L (roll left)</text>
@@ -680,7 +693,7 @@
           <rect x="342" y="109" width="32" height="8" rx="3" fill="#D5E6EC" stroke="#1B4D5C" stroke-width="1.4"/>
           <text x="358" y="131" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#1B4D5C">H-Tail</text>
           <!-- Nose direction cue -->
-          <text x="124" y="142" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#78716C">Nose</text>
+          <text x="156" y="140" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#78716C">Nose</text>
         `
       },
       top: {
@@ -717,17 +730,17 @@
           <line x1="176" y1="100" x2="284" y2="100" stroke="#A8A29E" stroke-width="3" stroke-linecap="round"/>
           <rect x="172" y="84" width="6" height="19" rx="2" fill="#E6E1D6" stroke="#A8A29E" stroke-width="1"/>
           <rect x="282" y="84" width="6" height="19" rx="2" fill="#E6E1D6" stroke="#A8A29E" stroke-width="1"/>
-          <!-- Slight-dihedral main wings -->
-          <polygon points="84,116 218,110 218,116 84,120" fill="#F2EFE9" stroke="#44403C" stroke-width="1.4"/>
-          <polygon points="376,116 242,110 242,116 376,120" fill="#F2EFE9" stroke="#44403C" stroke-width="1.4"/>
+          <!-- Positive-dihedral main wings -->
+          <polygon points="84,108 218,115 218,120 84,112" fill="#F2EFE9" stroke="#44403C" stroke-width="1.4"/>
+          <polygon points="376,108 242,115 242,120 376,112" fill="#F2EFE9" stroke="#44403C" stroke-width="1.4"/>
           <!-- Rotor boom nacelles -->
-          <circle cx="164" cy="113" r="6" fill="#E6E1D6" stroke="#44403C" stroke-width="1.1"/>
-          <circle cx="296" cy="113" r="6" fill="#E6E1D6" stroke="#44403C" stroke-width="1.1"/>
+          <circle cx="164" cy="115" r="6" fill="#E6E1D6" stroke="#44403C" stroke-width="1.1"/>
+          <circle cx="296" cy="115" r="6" fill="#E6E1D6" stroke="#44403C" stroke-width="1.1"/>
           <!-- Fuselage cross-section -->
           <ellipse cx="230" cy="116" rx="16" ry="15" fill="#F2EFE9" stroke="#44403C" stroke-width="1.5"/>
           <!-- Wing labels -->
-          <text x="80" y="132" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#78716C">L Wing</text>
-          <text x="380" y="132" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#78716C">R Wing</text>
+          <text x="80" y="126" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#78716C">L Wing</text>
+          <text x="380" y="126" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.5" fill="#78716C">R Wing</text>
         `
       }
     };
@@ -797,7 +810,7 @@
 
     const PRESETS = [
       [0, '−90° Descent'], [8, '−15° Neg. Stall'], [12, '+4° Cruise'],
-      [15, '+12° Peak Lift'], [19, '+45° Transition'], [24, '+90° Hover']
+      [15, '+12° Attached Limit'], [19, '+40° Transition'], [24, '+90° Hover']
     ];
     const slider = document.getElementById('aoa-slider');
     const aoaOut = document.getElementById('aoa-readout');
@@ -807,12 +820,22 @@
     const playBtn = document.getElementById('t4-play');
     let playTimer = null;
 
+    function stopSweep() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+        playBtn.textContent = 'Play Sweep';
+        playBtn.classList.remove('active');
+      }
+    }
+
     function renderPresets(activeIdx) {
       document.getElementById('t4-presets').innerHTML = PRESETS.map(([idx, lbl]) => `
         <button type="button" class="pill-btn ${idx === activeIdx ? 'active' : ''}" data-idx="${idx}">${lbl}</button>
       `).join('');
       document.querySelectorAll('#t4-presets .pill-btn').forEach(b => {
         b.onclick = () => {
+          stopSweep();
           const idx = parseInt(b.dataset.idx, 10);
           slider.value = idx;
           updateStall(idx);
@@ -890,6 +913,7 @@
       `;
 
       svg.onclick = ev => {
+        stopSweep();
         const rect = svg.getBoundingClientRect();
         const xSvg = ((ev.clientX - rect.left) / rect.width) * W;
         const aoaClick = ((xSvg - ml) / pw) * 180 - 90;
@@ -915,13 +939,10 @@
       renderPolar(idx);
     }
 
-    slider.addEventListener('input', e => updateStall(parseInt(e.target.value, 10)));
+    slider.addEventListener('input', e => { stopSweep(); updateStall(parseInt(e.target.value, 10)); });
     playBtn.addEventListener('click', () => {
       if (playTimer) {
-        clearInterval(playTimer);
-        playTimer = null;
-        playBtn.textContent = 'Play Sweep';
-        playBtn.classList.remove('active');
+        stopSweep();
       } else {
         playBtn.textContent = 'Pause';
         playBtn.classList.add('active');

@@ -976,6 +976,11 @@ h3 {
   background: #FFFFFF;
   padding: 12px;
 }
+.svg-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
 .svg-label {
   font-family: var(--font-mono);
   font-size: 11px;
