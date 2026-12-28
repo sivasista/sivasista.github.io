@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task 02/03: Tilt-Mechanism Kinematics &amp; Hinge-Moment Sizing — Siva Sista</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B4D5C'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='600' fill='%23FDFBF7'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-name">Siva Sista</span>
+        <span class="brand-sub">Aerospace Systems &amp; Simulation</span>
+      </div>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="index.html">Overview</a>
+        <a href="project.html" class="active">Project</a>
+        <a href="approach.html">Approach</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="breadcrumb">
+        <a href="project.html">← Back to Project</a>
+        <span>TASK 02 / 03 · MECHANISM &amp; MULTIBODY · DEC 2026</span>
+      </div>
+
+      <section class="prose">
+        <div class="kicker">Parametric CAD · Multibody Verification</div>
+        <h1>Coupled Tilt-Mechanism Kinematics &amp; Hinge-Moment Sizing</h1>
+        <p class="lead">
+          On a quad-tilt-rotor aircraft, tilt mechanisms experience more than static hover weight. During transition, spinning rotors generate out-of-plane gyroscopic precession torques while abrupt mechanical-stop arrests amplify hinge loads — making early multibody verification essential before committing to actuator or structural sizing.
+        </p>
+      </section>
+
+      <!-- Visual Plate Switcher (3 sanitized public views) -->
+      <figure class="media-box">
+        <div class="media-bar">
+          <div class="seg-group" role="group" aria-label="Visual plate switcher">
+            <button id="btn-plate" class="seg-btn active" type="button" onclick="switchMedia('plate')">Static Verification Plate (PNG)</button>
+            <button id="btn-gif" class="seg-btn" type="button" onclick="switchMedia('gif')">4× Multibody Transition (GIF)</button>
+            <button id="btn-cad" class="seg-btn" type="button" onclick="switchMedia('cad')">Parametric Nacelle CAD Views (PNG)</button>
+          </div>
+          <span class="media-hint">Click visual to zoom full-screen</span>
+        </div>
+        <div class="media-stage">
+          <img id="media-img" src="assets/TiltRotor_Mechanism_Verification.png" alt="Parametric inline tilt-nacelle CAD and 4x multibody verification plate" onclick="openLightbox()" />
+        </div>
+        <figcaption id="media-cap" class="media-caption">
+          Fig. 2.1 — Full-aircraft 4× inline nacelle overlay (&lt;25 kg class), dimensionless CAD articulation views, kinematics envelope, and normalized design-limit utilization against the SF ≥ 1.50 gate.
+        </figcaption>
+      </figure>
+
+      <!-- Interactive 4-Step Mechanism & Multibody Explorer -->
+      <h2 style="margin-top: 8px;">Interactive 4-Step Mechanism &amp; Multibody Explorer</h2>
+      <p class="prose" style="font-size: 14.5px; color: var(--ink-muted); margin-bottom: 14px;">
+        Inspect packaging compactness, 0°–90° kinematics, 3D gyroscopic coupling, and normalized design-limit margins across each verification stage below.
+      </p>
+
+      <section class="explorer" aria-label="Interactive 4-step mechanism and multibody explorer">
+        <div class="explorer-tabs" role="tablist">
+          <button class="exp-tab active" type="button" role="tab" data-panel="panel-1">1. Packaging &amp; Mass Share</button>
+          <button class="exp-tab" type="button" role="tab" data-panel="panel-2">2. 0°–90° Kinematics Sweep</button>
+          <button class="exp-tab" type="button" role="tab" data-panel="panel-3">3. 3D Gyro &amp; Hinge Loads</button>
+          <button class="exp-tab" type="button" role="tab" data-panel="panel-4">4. Stop Arrest &amp; Margin Gate</button>
+        </div>
+
+        <!-- TAB 1: PACKAGING & MASS SHARE -->
+        <div id="panel-1" class="exp-panel active" role="tabpanel">
+          <div class="chip-row" style="margin-bottom: 12px;">
+            <span class="chip chip-teal">2.01× Boom OD (−37% Width)</span>
+            <span class="chip">0.00% Symmetry Offset</span>
+            <span class="chip">91.9% Fixed / 8.1% Tilting Mass</span>
+            <span class="chip chip-forest">3×3 Tensors: PD PASS</span>
+          </div>
+          <p class="exp-intro">
+            Hover or click any slice on the donut chart, any subsystem inside the inline nacelle side-section, or a legend chip below to inspect its relative share of mechanism mass and packaging role.
+          </p>
+          <div class="donut-grid">
+            <div class="svg-frame" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+              <div class="svg-label" style="align-self:flex-start;">Mechanism Mass Share (%)</div>
+              <svg id="svg-mass-donut" viewBox="0 0 260 240" style="width:100%;max-width:290px;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive nacelle mechanism mass share donut chart"></svg>
+            </div>
+            <div class="svg-frame" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+              <div class="svg-label" style="align-self:flex-start;">Inline Nacelle Side-Section Highlight</div>
+              <svg id="svg-pod-schematic" viewBox="0 0 360 240" style="width:100%;max-width:390px;height:auto;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive inline tilt-nacelle side-section schematic"></svg>
+            </div>
+          </div>
+          <div class="donut-legend" id="mass-legend"></div>
+          <div class="donut-caption" id="mass-caption"></div>
+        </div>
+
+        <!-- TAB 2: 0-90 DEG KINEMATICS SWEEP -->
+        <div id="panel-2" class="exp-panel" role="tabpanel">
+          <div class="chip-row" style="margin-bottom: 12px;">
+            <span class="chip chip-teal">7 Verified Angles (0°–90°)</span>
+            <span class="chip chip-forest">0 Interferences</span>
+            <span class="chip">±0.00 Lateral CoM Drift</span>
+          </div>
+          <p class="exp-intro">
+            Select an articulation angle, press Play Sweep, scrub the slider, or click any verified station on the trajectory plot to confirm clean interference-free motion from forward cruise (0°) to vertical hover (90°).
+          </p>
+
+          <div class="pill-row" id="t2-presets" role="group" aria-label="Articulation angle presets"></div>
+
+          <div class="stall-controls">
+            <button id="t2-play" class="seg-btn" type="button">Play Sweep</button>
+            <div class="stall-slider-wrap">
+              <span>0°</span>
+              <input id="tilt-slider" type="range" min="0" max="6" step="1" value="3" aria-label="Nacelle tilt angle sweep index" />
+              <span>90°</span>
+            </div>
+            <div class="stall-readout" id="tilt-readout">θ = 45°</div>
+            <span class="badge badge-teal" id="tilt-mode-badge">Transition</span>
+            <span class="chip" id="tilt-xr-chip">x/R = −0.71</span>
+            <span class="chip" id="tilt-zr-chip">z/R = +0.71</span>
+          </div>
+
+          <div class="stall-grid">
+            <div class="svg-frame">
+              <div class="svg-label">Side-View Inline Nacelle Articulation</div>
+              <svg id="svg-nacelle-kin" viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Articulating inline nacelle side-view schematic"></svg>
+            </div>
+            <div class="svg-frame">
+              <div class="svg-label">Normalized Tilting CoM Path (x/R, z/R) — Click Station</div>
+              <svg id="svg-sweep-curve" viewBox="0 0 460 230" style="cursor:pointer;" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Normalized tilting centre-of-mass trajectory plot"></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: 3D GYRO & HINGE LOADS -->
+        <div id="panel-3" class="exp-panel" role="tabpanel">
+          <div class="chip-row" style="margin-bottom: 12px;">
+            <span class="chip chip-forest">3D Gyro Match: 0.19% vs. Theory</span>
+            <span class="chip">4× Counter-Rotating Rotors</span>
+            <span class="chip">0 NaNs</span>
+          </div>
+          <p class="exp-intro">
+            Select a flight or mechanical-stop scenario below to inspect how rotor spin, pitch-slew rate, and reaction loads combine at the nacelle hinge pin.
+          </p>
+
+          <div class="pill-row" id="t3-scen-btns" role="group" aria-label="Hinge load scenario selector"></div>
+
+          <div class="resp-grid">
+            <div class="svg-frame">
+              <div class="svg-label" id="t3-svg-label">Hinge Free-Body &amp; 3D Gyroscopic Vector Schematic</div>
+              <svg id="svg-gyro-vec" viewBox="0 0 460 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hinge free-body and 3D gyroscopic vector schematic"></svg>
+            </div>
+            <div class="resp-desc" id="t3-load-panel"></div>
+          </div>
+
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th>Multibody Physics Check</th>
+                <th>Verification Basis</th>
+                <th>Assessment</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>3D Gyroscopic Precession Torque</td>
+                <td class="mono">0.19% match vs. analytical I_p · ω · θ̇</td>
+                <td><span class="badge badge-forest">Verified PASS</span></td>
+              </tr>
+              <tr>
+                <td>Counter-Rotating Rotor Balance</td>
+                <td class="mono">Opposing spin pairs cancel net hover yaw</td>
+                <td><span class="badge badge-forest">Verified PASS</span></td>
+              </tr>
+              <tr>
+                <td>Inertia Tensor Physical Validity</td>
+                <td class="mono">Positive-definite &amp; triangle-inequality check</td>
+                <td><span class="badge badge-forest">Verified PASS</span></td>
+              </tr>
+              <tr>
+                <td>Motor-Out Coast-Down Behaviour</td>
+                <td class="mono">Smooth spin-down 100% → 50.6% over 2.0 s</td>
+                <td><span class="badge badge-forest">Verified PASS</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- TAB 4: STOP ARREST & MARGIN GATE -->
+        <div id="panel-4" class="exp-panel" role="tabpanel">
+          <div class="chip-row" style="margin-bottom: 12px;">
+            <span class="chip chip-forest">Gate: SF ≥ 1.50 (≤ 66.7% Limit)</span>
+            <span class="chip">Smooth Ramp: ≤ 1.0°</span>
+            <span class="chip">Arrest: &lt; 40 ms</span>
+            <span class="chip">Hall Sensor: 250 Hz</span>
+          </div>
+          <p class="exp-intro">
+            Switch between nominal operation, 1.5× slew-rate 45° stop arrests, and motor-out hover hold to compare peak utilization against the SF ≥ 1.50 verification gate and inspect the arrest transient shape.
+          </p>
+
+          <div class="pill-row" id="t4-scen-btns" role="group" aria-label="Margin gate scenario selector"></div>
+
+          <div class="conv-grid">
+            <div class="svg-frame">
+              <div class="svg-label">Normalized Peak Utilization vs. SF = 1.50 Gate</div>
+              <svg id="svg-util-bars" viewBox="0 0 420 226" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Normalized design-limit utilization bar chart"></svg>
+              <div class="svg-subread" id="t4-util-read"></div>
+            </div>
+            <div class="svg-frame">
+              <div class="svg-label" id="t4-trace-label">Normalized Arrest &amp; Hall-Shutoff Transient (%)</div>
+              <svg id="svg-arrest-trace" viewBox="0 0 420 226" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Normalized mechanical-stop arrest or hold transient plot"></svg>
+              <div class="svg-subread" id="t4-trace-read"></div>
+            </div>
+          </div>
+
+          <div class="donut-caption" id="t4-margin-note" style="margin-top: 16px;"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Siva Sista · Magdeburg, Germany</span>
+      <div class="footer-links">
+        <a href="project.html">← Back to Project</a>
+        <a href="https://de.linkedin.com/in/siva-sista" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Lightbox -->
+  <div id="lightbox" class="lightbox hidden" onclick="closeLightbox()" role="dialog" aria-label="Expanded figure view">
+    <img id="lightbox-img" src="" alt="Expanded mechanism and multibody verification plate" />
+  </div>
+
+  <script>
+    const escXml = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    // ================= MEDIA SWITCHER & LIGHTBOX =================
+    const mediaImg = document.getElementById('media-img');
+    const mediaCap = document.getElementById('media-cap');
+    const mediaBtns = {
+      plate: {
+        el: document.getElementById('btn-plate'),
+        src: 'assets/TiltRotor_Mechanism_Verification.png',
+        alt: 'Parametric inline tilt-nacelle CAD and 4x multibody verification plate',
+        cap: 'Fig. 2.1 — Full-aircraft 4× inline nacelle overlay (<25 kg class), dimensionless CAD articulation views, kinematics envelope, and normalized design-limit utilization against the SF ≥ 1.50 gate.'
+      },
+      gif: {
+        el: document.getElementById('btn-gif'),
+        src: 'assets/TiltRotor_Multibody_Transition.gif',
+        alt: 'Animated 4x multibody transition from 0 degree cruise to 90 degree hover and back',
+        cap: 'Fig. 2.2 — Coupled 4× multibody nominal transition (0° cruise ↔ 90° hover) verifying synchronised nacelle pitch articulation with spinning rotor shafts.'
+      },
+      cad: {
+        el: document.getElementById('btn-cad'),
+        src: 'assets/TiltRotor_Nacelle_CAD_Views.png',
+        alt: 'Dimensionless parametric inline tilt-nacelle CAD views across 0, 45, 90 degrees and semi-cutaway',
+        cap: 'Fig. 2.3 — Dimensionless CAD inspection showing exterior shrouded articulation (0°, 45°, 90°) and the inline coaxial internal packaging layout.'
+      }
+    };
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    function switchMedia(mode) {
+      const m = mediaBtns[mode];
+      if (!m) return;
+      mediaImg.src = m.src;
+      mediaImg.alt = m.alt;
+      mediaCap.textContent = m.cap;
+      Object.values(mediaBtns).forEach(b => b.el.classList.remove('active'));
+      m.el.classList.add('active');
+    }
+    function openLightbox() {
+      lightboxImg.src = mediaImg.src;
+      lightboxImg.alt = mediaImg.alt;
+      lightbox.classList.remove('hidden');
+    }
+    function closeLightbox() {
+      lightbox.classList.add('hidden');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // ================= EXPLORER TAB SWITCHING =================
+    document.querySelectorAll('.exp-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.exp-tab, .exp-panel').forEach(el => el.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.panel).classList.add('active');
+      });
+    });
+
+    // ================= TAB 1: PACKAGING & MASS SHARE =================
+    const MASS_PARTS = [
+      { id: 'actuator', name: 'Tilt Actuator',           l1: 'Tilt',           l2: 'Actuator',           pct: 37.2, color: '#1B4D5C', note: 'Largest single mechanism mass item, mounted coaxially along the boom centreline to cut frontal width and keep the tilting head compact.' },
+      { id: 'clevis',   name: 'Hinge Clevis & Cradle',   l1: 'Hinge Clevis',   l2: '& Cradle',           pct: 15.3, color: '#2B6E68', note: 'Primary structural load path bridging the boom clamp to the pivot pin and reacting combined aerodynamic, gyroscopic, and stop-arrest forces.' },
+      { id: 'fairing',  name: 'Aero Clamshell & Spinner',l1: 'Aero Clamshell', l2: '& Spinner',          pct: 13.7, color: '#B85D19', note: 'Symmetric two-piece composite fairing tapering smoothly onto the support boom (2.01× boom OD, −37% narrower than the initial prototype).' },
+      { id: 'clamp',    name: 'Boom Clamp Collar',       l1: 'Boom Clamp',     l2: 'Collar',             pct: 11.3, color: '#6E4B7A', note: 'Split structural clamp securing the nacelle housing to the wing boom without penetrating primary load-bearing composite walls.' },
+      { id: 'drive',    name: 'Inline Reduction Drive',  l1: 'Inline Reduct.', l2: 'Drive',              pct: 9.9,  color: '#2A654A', note: 'Sealed inline gear reduction matching high-speed actuator torque to the low-speed pitch-hinge slew envelope.' },
+      { id: 'yoke',     name: 'Tilting Motor Yoke',      l1: 'Tilting Motor',  l2: 'Yoke',               pct: 7.3,  color: '#B94A3E', note: 'Minimal rotating hub structure (part of the 8.1% tilting mechanism fraction) carrying the propulsion motor ahead of the hinge pin.' },
+      { id: 'sensors',  name: 'Sensors & Mechanical Stop',l1: 'Sensors &',     l2: 'Mech. Stop',         pct: 5.3,  color: '#78716C', note: 'Flush-mounted Hall-effect angle monitor (250 Hz) paired with a compliant end-stop bumper bounding over-travel under fault conditions.' }
+    ];
+
+    let activeMassIdx = 0;
+    function renderMass() {
+      const svgD = document.getElementById('svg-mass-donut');
+      const cx = 130, cy = 120, rOut = 88, rIn = 52;
+      let ang = -Math.PI / 2;
+      let paths = '';
+      MASS_PARTS.forEach((c, idx) => {
+        const da = (c.pct / 100) * Math.PI * 2;
+        const a0 = ang, a1 = ang + da;
+        ang = a1;
+        const large = da > Math.PI ? 1 : 0;
+        const rr = idx === activeMassIdx ? rOut + 7 : rOut;
+        const x0 = cx + rr * Math.cos(a0), y0 = cy + rr * Math.sin(a0);
+        const x1 = cx + rr * Math.cos(a1), y1 = cy + rr * Math.sin(a1);
+        const xi1 = cx + rIn * Math.cos(a1), yi1 = cy + rIn * Math.sin(a1);
+        const xi0 = cx + rIn * Math.cos(a0), yi0 = cy + rIn * Math.sin(a0);
+        const d = `M${x0.toFixed(1)},${y0.toFixed(1)} A${rr},${rr} 0 ${large} 1 ${x1.toFixed(1)},${y1.toFixed(1)} L${xi1.toFixed(1)},${yi1.toFixed(1)} A${rIn},${rIn} 0 ${large} 0 ${xi0.toFixed(1)},${yi0.toFixed(1)} Z`;
+        paths += `<path d="${d}" fill="${c.color}" opacity="${idx === activeMassIdx ? 1 : 0.78}" stroke="#FDFBF7" stroke-width="2" style="cursor:pointer;transition:opacity 0.12s;" data-idx="${idx}"/>`;
+      });
+
+      const sel = MASS_PARTS[activeMassIdx];
+      let donutLabelSvg;
+      if (sel.name.length > 13) {
+        donutLabelSvg = `
+          <text x="${cx}" y="${cy - 17}" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.2" font-weight="600" fill="#44403C">${escXml(sel.l1)}</text>
+          <text x="${cx}" y="${cy - 5}" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="9.2" font-weight="600" fill="#44403C">${escXml(sel.l2)}</text>
+          <text x="${cx}" y="${cy + 17}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="16.5" font-weight="600" fill="#1C1917">${sel.pct.toFixed(1)}%</text>
+        `;
+      } else {
+        donutLabelSvg = `
+          <text x="${cx}" y="${cy - 8}" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.2" font-weight="600" fill="#44403C">${escXml(sel.name)}</text>
+          <text x="${cx}" y="${cy + 15}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="17" font-weight="600" fill="#1C1917">${sel.pct.toFixed(1)}%</text>
+        `;
+      }
+      svgD.innerHTML = paths + donutLabelSvg;
+
+      const colOf = id => {
+        const idx = MASS_PARTS.findIndex(c => c.id === id);
+        return idx === activeMassIdx ? MASS_PARTS[idx].color : '#E2DBD0';
+      };
+      const opOf = id => (MASS_PARTS.findIndex(c => c.id === id) === activeMassIdx ? 0.96 : 0.72);
+      const stOf = id => (MASS_PARTS.findIndex(c => c.id === id) === activeMassIdx ? '#1C1917' : '#78716C');
+
+      document.getElementById('svg-pod-schematic').innerHTML = `
+        <rect x="6" y="6" width="348" height="228" rx="5" fill="#FDFBF7" stroke="#EAE3D7"/>
+        <!-- Reference flow & axis -->
+        <line x1="20" y1="114" x2="338" y2="114" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="18" y="24" font-family="'JetBrains Mono', monospace" font-size="8.6" fill="#78716C">SIDE SECTION · ← FWD CRUISE</text>
+        <!-- Support Boom -->
+        <rect x="256" y="99" width="84" height="30" rx="2" fill="#E6E1D8" stroke="#A8A29E" stroke-width="1"/>
+        <text x="298" y="118" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.2" fill="#57534E">BOOM</text>
+        <!-- Outer Aero Clamshell Fairing -->
+        <path d="M 74,80 C 120,76 196,74 236,88 C 254,94 268,99 282,99 L 282,129 C 268,129 254,134 236,140 C 196,154 120,152 74,148 Z"
+              fill="${colOf('fairing')}" opacity="${opOf('fairing') === 0.96 ? 0.28 : 0.20}" stroke="${colOf('fairing')}" stroke-width="${activeMassIdx === 2 ? 2.6 : 1.5}" data-part="fairing" style="cursor:pointer"/>
+        <!-- Boom Clamp Collar -->
+        <rect x="214" y="88" width="44" height="52" rx="4" fill="${colOf('clamp')}" opacity="${opOf('clamp')}" stroke="${stOf('clamp')}" stroke-width="1" data-part="clamp" style="cursor:pointer"/>
+        <!-- Coaxial Tilt Actuator -->
+        <rect x="148" y="93" width="66" height="42" rx="5" fill="${colOf('actuator')}" opacity="${opOf('actuator')}" stroke="${stOf('actuator')}" stroke-width="1" data-part="actuator" style="cursor:pointer"/>
+        <!-- Inline Reduction Drive -->
+        <rect x="114" y="97" width="32" height="34" rx="4" fill="${colOf('drive')}" opacity="${opOf('drive')}" stroke="${stOf('drive')}" stroke-width="1" data-part="drive" style="cursor:pointer"/>
+        <!-- Hinge Clevis & Cradle -->
+        <path d="M 88,88 L 114,88 L 114,140 L 88,140 C 78,140 76,128 76,114 C 76,100 78,88 88,88 Z"
+              fill="${colOf('clevis')}" opacity="${opOf('clevis')}" stroke="${stOf('clevis')}" stroke-width="1" data-part="clevis" style="cursor:pointer"/>
+        <!-- Sensors & Mechanical Stop -->
+        <rect x="92" y="84" width="16" height="9" rx="2" fill="${colOf('sensors')}" opacity="${opOf('sensors')}" stroke="${stOf('sensors')}" stroke-width="0.9" data-part="sensors" style="cursor:pointer"/>
+        <circle cx="90" cy="134" r="6" fill="${colOf('sensors')}" opacity="${opOf('sensors')}" stroke="${stOf('sensors')}" stroke-width="0.9" data-part="sensors" style="cursor:pointer"/>
+        <!-- Tilting Motor Yoke -->
+        <rect x="48" y="98" width="30" height="32" rx="4" fill="${colOf('yoke')}" opacity="${opOf('yoke')}" stroke="${stOf('yoke')}" stroke-width="1" data-part="yoke" style="cursor:pointer"/>
+        <!-- Prop reference (neutral) -->
+        <line x1="40" y1="62" x2="40" y2="166" stroke="#1C1917" stroke-width="3.2" stroke-linecap="round" opacity="0.82"/>
+        <!-- Spinner Cap -->
+        <path d="M 48,100 C 31,100 24,108 24,114 C 24,120 31,128 48,128 Z" fill="${colOf('fairing')}" opacity="${opOf('fairing')}" stroke="${stOf('fairing')}" stroke-width="1" data-part="fairing" style="cursor:pointer"/>
+        <!-- Hinge pin datum -->
+        <circle cx="88" cy="114" r="5" fill="#FDFBF7" stroke="#1C1917" stroke-width="1.6"/>
+        <text x="88" y="168" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.2" fill="#78716C">Hinge Pin</text>
+        <!-- Compact frontal width comparison inset -->
+        <rect x="18" y="180" width="324" height="44" rx="4" fill="#F6F2EA" stroke="#DDD6C9"/>
+        <text x="28" y="196" font-family="'JetBrains Mono', monospace" font-size="8.1" font-weight="600" fill="#57534E">FRONTAL WIDTH VS. BOOM OD</text>
+        <rect x="28" y="203" width="126" height="12" rx="6" fill="#DDD6C9" stroke="#A8A29E" stroke-width="0.8"/>
+        <text x="160" y="212.5" font-family="'JetBrains Mono', monospace" font-size="8.3" fill="#78716C">Initial 3.17×</text>
+        <rect x="228" y="203" width="80" height="12" rx="6" fill="#1B4D5C"/>
+        <text x="313" y="212.5" font-family="'JetBrains Mono', monospace" font-size="8.3" font-weight="600" fill="#1B4D5C">2.01×</text>
+      `;
+
+      document.getElementById('mass-legend').innerHTML = MASS_PARTS.map((c, idx) => `
+        <button type="button" class="legend-chip ${idx === activeMassIdx ? 'active' : ''}" data-idx="${idx}">
+          <span class="swatch" style="background:${c.color}"></span>
+          <span>${escXml(c.name)}</span>
+          <span style="color:#78716C;">${c.pct.toFixed(1)}%</span>
+        </button>
+      `).join('');
+
+      document.getElementById('mass-caption').innerHTML =
+        `<strong>${escXml(sel.name)} (${sel.pct.toFixed(1)}% share):</strong> ${escXml(sel.note)} ` +
+        `<span style="color:#78716C;">Tilting hinge inertia (I_yy) breakdown: 58.6% spinning rotor, 39.5% propulsion motor, 1.9% tilting hub &amp; spinner.</span>`;
+
+      const bindSelect = (selector, getIdx) => {
+        document.querySelectorAll(selector).forEach(el => {
+          const select = () => {
+            const ni = getIdx(el);
+            if (ni >= 0 && ni !== activeMassIdx) {
+              activeMassIdx = ni;
+              renderMass();
+            }
+          };
+          el.addEventListener('click', select);
+          el.addEventListener('mouseenter', select);
+        });
+      };
+      bindSelect('#svg-mass-donut [data-idx]', el => parseInt(el.dataset.idx, 10));
+      bindSelect('#mass-legend [data-idx]', el => parseInt(el.dataset.idx, 10));
+      bindSelect('#svg-pod-schematic [data-part]', el => MASS_PARTS.findIndex(c => c.id === el.dataset.part));
+    }
+    renderMass();
+
+    // ================= TAB 2: 0-90 DEG KINEMATICS SWEEP =================
+    const KIN_ANGLES = [
+      { deg: 0,  mode: 'Cruise',     badge: 'badge-teal',   label: '0° Cruise' },
+      { deg: 15, mode: 'Transition', badge: 'badge-ochre',  label: '15°' },
+      { deg: 30, mode: 'Transition', badge: 'badge-ochre',  label: '30°' },
+      { deg: 45, mode: 'Transition', badge: 'badge-ochre',  label: '45° Transition' },
+      { deg: 60, mode: 'Transition', badge: 'badge-ochre',  label: '60°' },
+      { deg: 75, mode: 'Transition', badge: 'badge-ochre',  label: '75°' },
+      { deg: 90, mode: 'Hover',      badge: 'badge-forest', label: '90° Hover' }
+    ];
+
+    const tiltSlider = document.getElementById('tilt-slider');
+    const tiltReadout = document.getElementById('tilt-readout');
+    const tiltModeBadge = document.getElementById('tilt-mode-badge');
+    const tiltXrChip = document.getElementById('tilt-xr-chip');
+    const tiltZrChip = document.getElementById('tilt-zr-chip');
+    const tiltPlayBtn = document.getElementById('t2-play');
+    let kinTimer = null;
+
+    function stopSweep() {
+      if (kinTimer) {
+        clearInterval(kinTimer);
+        kinTimer = null;
+        tiltPlayBtn.textContent = 'Play Sweep';
+        tiltPlayBtn.classList.remove('active');
+      }
+    }
+
+    function renderKinPresets(activeIdx) {
+      document.getElementById('t2-presets').innerHTML = KIN_ANGLES.map((k, idx) => `
+        <button type="button" class="pill-btn ${idx === activeIdx ? 'active' : ''}" data-idx="${idx}">${escXml(k.label)}</button>
+      `).join('');
+      document.querySelectorAll('#t2-presets .pill-btn').forEach(b => {
+        b.onclick = () => {
+          stopSweep();
+          const idx = parseInt(b.dataset.idx, 10);
+          tiltSlider.value = idx;
+          updateKin(idx);
+        };
+      });
+    }
+
+    function renderNacelleKin(deg) {
+      const svg = document.getElementById('svg-nacelle-kin');
+      const hx = 178, hy = 152, R = 64;
+      const rad = deg * Math.PI / 180;
+      // Thrust arrow starts from hub centre along (-cos θ, -sin θ) in SVG coords (up = -Y)
+      const hubX = hx - R * Math.cos(rad);
+      const hubY = hy - R * Math.sin(rad);
+      const tLen = 46;
+      const tx = hubX - tLen * Math.cos(rad);
+      const ty = hubY - tLen * Math.sin(rad);
+
+      svg.innerHTML = `
+        <rect x="0" y="0" width="340" height="230" fill="#FDFBF7"/>
+        <defs>
+          <marker id="kin-thrust" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M1 1 L9 5 L1 9 z" fill="#B85D19"/>
+          </marker>
+        </defs>
+        <text x="16" y="22" font-family="'JetBrains Mono', monospace" font-size="9" fill="#78716C">θ = ${deg}° · 0 INTERFERENCES</text>
+        <!-- Quarter-circle CoM sweep arc -->
+        <path d="M ${hx - R} ${hy} A ${R} ${R} 0 0 1 ${hx} ${hy - R}" fill="none" stroke="#2A654A" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <text x="${hx - R - 8}" y="${hy + 14}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.2" fill="#78716C">0°</text>
+        <text x="${hx + 16}" y="${hy - R + 3}" text-anchor="start" font-family="'JetBrains Mono', monospace" font-size="8.2" fill="#78716C">90°</text>
+        <!-- Fixed boom & pod -->
+        <rect x="272" y="${hy - 12}" width="62" height="24" rx="2" fill="#E6E1D8" stroke="#A8A29E" stroke-width="1"/>
+        <path d="M ${hx},126 C 216,124 256,130 278,140 L 278,164 C 256,174 216,180 ${hx},178 Z" fill="#EBF3F5" stroke="#1B4D5C" stroke-width="1.6"/>
+        <!-- Articulating yoke + rotor disc -->
+        <g transform="translate(${hx}, ${hy}) rotate(${deg})">
+          <rect x="-56" y="-14" width="56" height="28" rx="5" fill="#1B4D5C" stroke="#143B47" stroke-width="1.2"/>
+          <path d="M -56,-11 C -72,-11 -78,-5 -78,0 C -78,5 -72,11 -56,11 Z" fill="#FDFBF7" stroke="#1B4D5C" stroke-width="1.4"/>
+          <line x1="-64" y1="-56" x2="-64" y2="56" stroke="#1C1917" stroke-width="3.6" stroke-linecap="round"/>
+        </g>
+        <!-- Thrust vector (separate line element) -->
+        <line x1="${hubX.toFixed(1)}" y1="${hubY.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" stroke="#B85D19" stroke-width="2.6" marker-end="url(#kin-thrust)"/>
+        <!-- Hinge pin & CoM dot -->
+        <circle cx="${hx}" cy="${hy}" r="6" fill="#FDFBF7" stroke="#1C1917" stroke-width="2"/>
+        <circle cx="${hubX.toFixed(1)}" cy="${hubY.toFixed(1)}" r="4.2" fill="#2A654A" stroke="#FDFBF7" stroke-width="1.4"/>
+        <text x="${hx}" y="${hy + 44}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.6" fill="#57534E">Fixed Boom &amp; Shroud</text>
+        <text x="16" y="214" font-family="'JetBrains Mono', monospace" font-size="8.6" fill="#B85D19">— Thrust Axis</text>
+        <text x="116" y="214" font-family="'JetBrains Mono', monospace" font-size="8.6" fill="#2A654A">● Tilting CoM</text>
+      `;
+    }
+
+    function renderSweepCurve(activeIdx) {
+      const svg = document.getElementById('svg-sweep-curve');
+      const W = 460, H = 230, ml = 50, mr = 18, mt = 18, mb = 32;
+      const pw = W - ml - mr, ph = H - mt - mb;
+      const xS = deg => ml + (deg / 90) * pw;
+      const yS = v => mt + ((1.15 - v) / 2.30) * ph;
+
+      let grid = '';
+      [-1.0, -0.5, 0.0, 0.5, 1.0].forEach(v => {
+        const yy = yS(v);
+        grid += `<line x1="${ml}" y1="${yy.toFixed(1)}" x2="${W - mr}" y2="${yy.toFixed(1)}" stroke="${v === 0 ? '#A8A29E' : '#EAE3D7'}" stroke-dasharray="${v === 0 ? '4 3' : ''}"/>`;
+        grid += `<text x="${ml - 7}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" fill="#78716C">${v.toFixed(1)}</text>`;
+      });
+      KIN_ANGLES.forEach(k => {
+        grid += `<text x="${xS(k.deg).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#78716C">${k.deg}°</text>`;
+      });
+
+      const xrPts = KIN_ANGLES.map(k => `${xS(k.deg).toFixed(1)},${yS(-Math.cos(k.deg * Math.PI / 180)).toFixed(1)}`).join(' ');
+      const zrPts = KIN_ANGLES.map(k => `${xS(k.deg).toFixed(1)},${yS(Math.sin(k.deg * Math.PI / 180)).toFixed(1)}`).join(' ');
+      const curDeg = KIN_ANGLES[activeIdx].deg;
+
+      const dots = KIN_ANGLES.map((k, idx) => {
+        const r = k.deg * Math.PI / 180;
+        const isSel = idx === activeIdx;
+        return `
+          <circle cx="${xS(k.deg).toFixed(1)}" cy="${yS(-Math.cos(r)).toFixed(1)}" r="${isSel ? 5.8 : 3.8}" fill="${isSel ? '#B85D19' : '#1B4D5C'}" stroke="#FDFBF7" stroke-width="1.5"/>
+          <circle cx="${xS(k.deg).toFixed(1)}" cy="${yS(Math.sin(r)).toFixed(1)}" r="${isSel ? 5.8 : 3.8}" fill="${isSel ? '#B85D19' : '#2A654A'}" stroke="#FDFBF7" stroke-width="1.5"/>
+        `;
+      }).join('');
+
+      svg.innerHTML = `
+        <rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="#FDFBF7" stroke="#DDD6C9"/>
+        ${grid}
+        <line x1="${xS(curDeg).toFixed(1)}" y1="${mt}" x2="${xS(curDeg).toFixed(1)}" y2="${mt + ph}" stroke="#1C1917" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.45"/>
+        <polyline fill="none" stroke="#1B4D5C" stroke-width="2.2" points="${xrPts}"/>
+        <polyline fill="none" stroke="#2A654A" stroke-width="2.2" points="${zrPts}"/>
+        ${dots}
+        <g transform="translate(${ml + 10}, ${mt + 13})">
+          <line x1="0" y1="0" x2="15" y2="0" stroke="#1B4D5C" stroke-width="2.2"/><text x="20" y="3.5" font-family="'JetBrains Mono', monospace" font-size="9" fill="#1B4D5C">x/R (−cos θ)</text>
+          <line x1="108" y1="0" x2="123" y2="0" stroke="#2A654A" stroke-width="2.2"/><text x="128" y="3.5" font-family="'JetBrains Mono', monospace" font-size="9" fill="#2A654A">z/R (+sin θ)</text>
+        </g>
+        <text x="${W - mr - 4}" y="${mt + ph - 7}" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.4" fill="#2A654A">|y/R| = 0.000 · All 7 Stations PASS</text>
+      `;
+
+      svg.onclick = ev => {
+        stopSweep();
+        const rect = svg.getBoundingClientRect();
+        const xSvg = ((ev.clientX - rect.left) / rect.width) * W;
+        const clickDeg = ((xSvg - ml) / pw) * 90;
+        let best = 0, dist = Infinity;
+        KIN_ANGLES.forEach((k, i) => {
+          const d = Math.abs(k.deg - clickDeg);
+          if (d < dist) { dist = d; best = i; }
+        });
+        tiltSlider.value = best;
+        updateKin(best);
+      };
+    }
+
+    function updateKin(idx) {
+      const k = KIN_ANGLES[idx];
+      const rad = k.deg * Math.PI / 180;
+      const xr = -Math.cos(rad);
+      const zr = Math.sin(rad);
+      tiltReadout.textContent = `θ = ${k.deg}°`;
+      tiltModeBadge.textContent = k.mode;
+      tiltModeBadge.className = 'badge ' + k.badge;
+      tiltXrChip.textContent = `x/R = ${xr <= -0.005 ? '−' : ''}${Math.abs(xr).toFixed(2)}`;
+      tiltZrChip.textContent = `z/R = +${zr.toFixed(2)}`;
+      renderKinPresets(idx);
+      renderNacelleKin(k.deg);
+      renderSweepCurve(idx);
+    }
+
+    tiltSlider.addEventListener('input', e => { stopSweep(); updateKin(parseInt(e.target.value, 10)); });
+    tiltPlayBtn.addEventListener('click', () => {
+      if (kinTimer) {
+        stopSweep();
+      } else {
+        tiltPlayBtn.textContent = 'Pause';
+        tiltPlayBtn.classList.add('active');
+        kinTimer = setInterval(() => {
+          const next = (parseInt(tiltSlider.value, 10) + 1) % KIN_ANGLES.length;
+          tiltSlider.value = next;
+          updateKin(next);
+        }, 560);
+      }
+    });
+    updateKin(3); // 45 deg transition default
+
+    // ================= TAB 3: 3D GYRO & HINGE LOADS =================
+    const GYRO_SCENARIOS = [
+      {
+        id: 'nom',
+        label: 'Nominal Transition',
+        title: 'Nominal 0°–90°–0° Slew Envelope',
+        status: '0.19% GYRO MATCH · PASS',
+        driveLabel: 'Actuation / Aero-Grav',
+        drivePct: 72.6,
+        gyroPct: 27.4,
+        summary: 'During smooth nominal transition, actuator pitch torque and aero-gravitational balance account for nearly three-quarters of peak hinge demand, while 3D gyroscopic precession supplies a steady, predictable orthogonal load matching analytical theory within 0.19%.',
+        showStop: false,
+        slewLabel: 'θ̇ nominal slew',
+        gyroLabel: 'τ_gyro (27.4%)',
+        reactLabel: 'τ_act (72.6%)'
+      },
+      {
+        id: 'fwd',
+        label: 'Fwd Trans. 1.5× Slew',
+        title: 'Forward Transition — 45° Mechanical Stop (1.5× Slew)',
+        status: 'ELASTIC STOP ARREST · PASS',
+        driveLabel: 'Elastic Stop Arrest',
+        drivePct: 78.6,
+        gyroPct: 21.4,
+        summary: 'At 1.5× nominal slew rate during forward transition, contact with the 45° mechanical bumper drives peak hinge torque smoothly over 37.4 ms (0.53° penetration ≤ 1.0°), while gyroscopic load rises proportionally with slew rate.',
+        showStop: true,
+        slewLabel: '1.5× θ̇ slew',
+        gyroLabel: 'τ_gyro (21.4%)',
+        reactLabel: 'τ_stop (78.6%)'
+      },
+      {
+        id: 'back',
+        label: 'Back Trans. 1.5× Slew',
+        title: 'Back Transition — 45° Mechanical Stop (1.5× Slew)',
+        status: 'BOUNDING LOAD CASE · PASS',
+        driveLabel: 'Pre-Trip Drive Load',
+        drivePct: 82.4,
+        gyroPct: 17.6,
+        summary: 'The governing sizing condition occurs when pitching back toward hover at 1.5× slew rate and meeting the 45° stop. Even with conservative non-simultaneous load superposition, all structural and actuator margins remain within the SF ≥ 1.50 gate.',
+        showStop: true,
+        slewLabel: '1.5× θ̇ back-slew',
+        gyroLabel: 'τ_gyro (17.6%)',
+        reactLabel: 'τ_drive (82.4%)'
+      },
+      {
+        id: 'mo',
+        label: 'Motor-Out Hover',
+        title: 'Single Motor-Out Coast-Down in Hover',
+        status: 'CLEAN SPIN-DOWN · PASS',
+        driveLabel: 'Static Hold Balance',
+        drivePct: 80.5,
+        gyroPct: 19.5,
+        summary: 'When a propulsion motor loses power in hover, the rotor coasts down smoothly (100% → 50.6% speed over 2.0 s). Peak hinge torque remains low and well-damped with zero abrupt shock loads or solver instabilities.',
+        showStop: false,
+        slewLabel: 'ω coast-down',
+        gyroLabel: 'τ_gyro (19.5%)',
+        reactLabel: 'τ_hold (80.5%)'
+      }
+    ];
+
+    let activeGyroIdx = 0;
+    function renderGyro() {
+      document.getElementById('t3-scen-btns').innerHTML = GYRO_SCENARIOS.map((g, i) => `
+        <button type="button" class="pill-btn ${i === activeGyroIdx ? 'active' : ''}" data-idx="${i}">${escXml(g.label)}</button>
+      `).join('');
+      document.querySelectorAll('#t3-scen-btns .pill-btn').forEach(b => {
+        b.onclick = () => { activeGyroIdx = parseInt(b.dataset.idx, 10); renderGyro(); };
+      });
+
+      const g = GYRO_SCENARIOS[activeGyroIdx];
+      document.getElementById('t3-svg-label').textContent = g.title;
+
+      const stopSvg = g.showStop
+        ? `<rect x="242" y="138" width="18" height="22" rx="3" fill="#B85D19" opacity="0.28" stroke="#B85D19" stroke-width="1.3"/>
+           <text x="268" y="153" font-family="'JetBrains Mono', monospace" font-size="8.4" font-weight="600" fill="#B85D19">45° Stop</text>`
+        : '';
+
+      document.getElementById('svg-gyro-vec').innerHTML = `
+        <defs>
+          <marker id="g-arr-in" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M1 1 L9 5 L1 9 z" fill="#64748B"/>
+          </marker>
+          <marker id="g-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M1 1 L9 5 L1 9 z" fill="#1B4D5C"/>
+          </marker>
+          <marker id="g-arr-ochre" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M1 1 L9 5 L1 9 z" fill="#B85D19"/>
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="460" height="230" fill="#FDFBF7"/>
+        <text x="16" y="21" font-family="'JetBrains Mono', monospace" font-size="10.2" font-weight="600" fill="#2A654A">${escXml(g.status)}</text>
+        <rect x="306" y="8" width="140" height="17" rx="8.5" fill="#F2EFE9" stroke="#D6CFC2" stroke-width="1"/>
+        <text x="376" y="19.5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.1" font-weight="600" fill="#57534E">HINGE FREE-BODY VIEW</text>
+
+        <!-- Colour-coded Legend -->
+        <line x1="16" y1="36" x2="36" y2="36" stroke="#64748B" stroke-width="2" stroke-dasharray="4 2.5"/>
+        <text x="41" y="39.5" font-family="'JetBrains Mono', monospace" font-size="8.3" fill="#64748B">Spin / Slew Input</text>
+        <line x1="146" y1="36" x2="166" y2="36" stroke="#1B4D5C" stroke-width="2.6"/>
+        <text x="171" y="39.5" font-family="'JetBrains Mono', monospace" font-size="8.3" fill="#1B4D5C">Actuator / Stop Reaction</text>
+        <line x1="312" y1="36" x2="332" y2="36" stroke="#B85D19" stroke-width="2.4"/>
+        <text x="337" y="39.5" font-family="'JetBrains Mono', monospace" font-size="8.3" fill="#B85D19">3D Gyro Precession</text>
+
+        <!-- Stylized Hinge Pivot & Tilting Nacelle at 45 deg -->
+        <rect x="242" y="114" width="96" height="18" rx="3" fill="#E6E1D8" stroke="#A8A29E" stroke-width="1"/>
+        ${stopSvg}
+        <g transform="translate(226, 123) rotate(45)">
+          <rect x="-64" y="-12" width="64" height="24" rx="4" fill="#EBF3F5" stroke="#1B4D5C" stroke-width="1.6"/>
+          <line x1="-68" y1="-44" x2="-68" y2="44" stroke="#1C1917" stroke-width="3.2" stroke-linecap="round"/>
+        </g>
+
+        <!-- Spin Angular Momentum Vector (separate line) -->
+        <line x1="178" y1="75" x2="124" y2="129" stroke="#64748B" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#g-arr-in)"/>
+        <text x="114" y="69" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" fill="#64748B">Rotor ω</text>
+
+        <!-- Pitch Slew Arc (separate path) -->
+        <path d="M 192,162 A 52,52 0 0,1 180,98" fill="none" stroke="#64748B" stroke-width="2.1" stroke-dasharray="5 3" marker-end="url(#g-arr-in)"/>
+        <text x="150" y="177" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.8" fill="#64748B">${escXml(g.slewLabel)}</text>
+
+        <!-- Actuator / Stop Reaction Arc (separate path) -->
+        <path d="M 268,94 A 52,52 0 0,1 264,158" fill="none" stroke="#1B4D5C" stroke-width="2.8" stroke-linecap="round" marker-end="url(#g-arr-teal)"/>
+        <text x="282" y="92" text-anchor="start" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#1B4D5C">${escXml(g.reactLabel)}</text>
+
+        <!-- Orthogonal 3D Gyro Precession Moment (separate line) -->
+        <line x1="226" y1="123" x2="226" y2="184" stroke="#B85D19" stroke-width="2.8" marker-end="url(#g-arr-ochre)"/>
+        <text x="226" y="200" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="600" fill="#B85D19">${escXml(g.gyroLabel)} — Out-of-Plane</text>
+
+        <!-- Hinge Pin Centre -->
+        <circle cx="226" cy="123" r="6.5" fill="#B85D19" stroke="#FDFBF7" stroke-width="1.8"/>
+        <text x="226" y="218" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5" font-weight="600" fill="#1B4D5C">Balanced 4× Pitch &amp; Out-of-Plane Load Coupling</text>
+      `;
+
+      document.getElementById('t3-load-panel').innerHTML = `
+        <strong>Normalized Hinge Load Split</strong>
+        <div style="margin: 10px 0 12px;">
+          <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;margin-bottom:4px;">
+            <span>${escXml(g.driveLabel)}</span>
+            <span style="color:#1B4D5C;font-weight:600;">${g.drivePct.toFixed(1)}%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${g.drivePct}%;background:#1B4D5C;"></div></div>
+        </div>
+        <div style="margin: 0 0 14px;">
+          <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:11px;margin-bottom:4px;">
+            <span>3D Gyroscopic Precession</span>
+            <span style="color:#B85D19;font-weight:600;">${g.gyroPct.toFixed(1)}%</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${g.gyroPct}%;background:#B85D19;"></div></div>
+        </div>
+        <p style="font-size:13.3px;color:var(--ink-body);line-height:1.58;">${escXml(g.summary)}</p>
+      `;
+    }
+    renderGyro();
+
+    // ================= TAB 4: STOP ARREST & MARGIN GATE =================
+    const MARGIN_CASES = [
+      {
+        id: 'nom',
+        label: 'Nominal 0°–90°–0°',
+        uAct: 25.5, uDrv: 20.9, uClv: 12.4,
+        isStop: false,
+        readUtil: 'Peak utilization: Actuator 25.5% · Drive Train 20.9% · Hinge Clevis 12.4% (all ≪ 66.7% gate)',
+        traceTitle: 'Normalized Nominal Slew Profile (0° → 90° → 0°)',
+        readTrace: 'Smooth continuous tilt rate with zero stop impacts and steady rotor speed throughout transition.',
+        note: 'Nominal cruise-to-hover-to-cruise operation uses roughly one-quarter of rated actuator capacity, leaving ample reserve for off-nominal gusts and fault arrests.',
+        curveMode: 'nominal'
+      },
+      {
+        id: 'fwd',
+        label: 'Fwd Trans. 45° Stop',
+        uAct: 49.1, uDrv: 40.2, uClv: 19.2,
+        isStop: true,
+        tArrest: 37.4,
+        penDeg: 0.53,
+        readUtil: 'Peak utilization: Actuator 49.1% · Drive Train 40.2% · Hinge Clevis 19.2% (all < 66.7% gate)',
+        traceTitle: 'Normalized 45° Stop Arrest & Hall Shutoff (−15 to +55 ms)',
+        readTrace: 'Arrest time: 37.4 ms (< 40 ms) · Max penetration: 0.53° (≤ 1.0° ramp) · Hall trip at 250 Hz.',
+        note: 'Forward-transition stop arrest uses a smooth 1.0° elastic compliance ramp that avoids rigid impact spikes. Utilization is computed using conservative non-simultaneous superposition (peak stop or actuator load plus peak 3D gyro torque).',
+        curveMode: 'fwd'
+      },
+      {
+        id: 'back',
+        label: 'Back Trans. 45° Stop',
+        uAct: 65.5, uDrv: 53.6, uClv: 25.4,
+        isStop: true,
+        tArrest: 35.1,
+        penDeg: 0.52,
+        readUtil: 'Peak utilization: Actuator 65.5% · Drive Train 53.6% · Hinge Clevis 25.4% (all < 66.7% gate)',
+        traceTitle: 'Normalized 45° Stop Arrest & Hall Shutoff (−15 to +55 ms)',
+        readTrace: 'Arrest time: 35.1 ms (< 40 ms) · Max penetration: 0.52° (≤ 1.0° ramp) · Bounding <25 kg case.',
+        note: 'Back-transition stop arrest is the sizing case for the <25 kg baseline: conservative non-simultaneous utilization reaches 65.5% of rated actuator capacity, clearing the 66.7% (SF ≥ 1.50) gate with healthy drive-train and clevis headroom.',
+        curveMode: 'back'
+      },
+      {
+        id: 'mo',
+        label: 'Motor-Out Hold',
+        uAct: 21.0, uDrv: 17.2, uClv: 11.1,
+        isStop: false,
+        readUtil: 'Peak utilization: Actuator 21.0% · Drive Train 17.2% · Hinge Clevis 11.1% (all ≪ 66.7% gate)',
+        traceTitle: 'Normalized Rotor Spin-Down After Cut (0.0–2.5 s)',
+        readTrace: 'Failed rotor coasts down cleanly from 100% → 50.6% speed over 2.0 s while healthy rotors hold steady.',
+        note: 'Following motor cut-off in hover, aerodynamic and bearing drag decelerate the affected rotor smoothly with minimal hinge torque disturbance.',
+        curveMode: 'motorout'
+      }
+    ];
+
+    let activeMarginIdx = 1; // Fwd Trans. 45 deg Stop default
+    function renderMargin() {
+      document.getElementById('t4-scen-btns').innerHTML = MARGIN_CASES.map((m, i) => `
+        <button type="button" class="pill-btn ${i === activeMarginIdx ? 'active' : ''}" data-idx="${i}">${escXml(m.label)}</button>
+      `).join('');
+      document.querySelectorAll('#t4-scen-btns .pill-btn').forEach(b => {
+        b.onclick = () => { activeMarginIdx = parseInt(b.dataset.idx, 10); renderMargin(); };
+      });
+
+      const m = MARGIN_CASES[activeMarginIdx];
+      document.getElementById('t4-util-read').textContent = m.readUtil;
+      document.getElementById('t4-trace-label').textContent = m.traceTitle;
+      document.getElementById('t4-trace-read').textContent = m.readTrace;
+      document.getElementById('t4-margin-note').innerHTML = `<strong>Margin Assessment (${escXml(m.label)}):</strong> ${escXml(m.note)}`;
+
+      // Left SVG: Normalized Utilization Bars vs 66.7% Gate
+      const svgU = document.getElementById('svg-util-bars');
+      const W = 420, H = 226, ml = 46, mr = 16, mt = 18, mb = 36;
+      const pw = W - ml - mr, ph = H - mt - mb;
+      const yU = v => mt + ((85 - v) / 85) * ph;
+
+      let grid = '';
+      [0, 20, 40, 60, 80].forEach(v => {
+        const yy = yU(v);
+        grid += `<line x1="${ml}" y1="${yy.toFixed(1)}" x2="${W - mr}" y2="${yy.toFixed(1)}" stroke="#EAE3D7"/>`;
+        grid += `<text x="${ml - 7}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="9" fill="#78716C">${v}%</text>`;
+      });
+      const bars = [
+        { name: 'Actuator', val: m.uAct, color: '#1B4D5C' },
+        { name: 'Drive Train', val: m.uDrv, color: '#2A654A' },
+        { name: 'Hinge Clevis', val: m.uClv, color: '#B85D19' }
+      ];
+      const barSvg = bars.map((b, i) => {
+        const bx = ml + 34 + i * 116;
+        const bw = 62;
+        const by = yU(b.val);
+        const bh = yU(0) - by;
+        return `
+          <rect x="${bx}" y="${by.toFixed(1)}" width="${bw}" height="${bh.toFixed(1)}" rx="3" fill="${b.color}"/>
+          <text x="${bx + bw / 2}" y="${(by - 6).toFixed(1)}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#1C1917">${b.val.toFixed(1)}%</text>
+          <text x="${bx + bw / 2}" y="${H - 15}" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600" fill="#44403C">${escXml(b.name)}</text>
+        `;
+      }).join('');
+
+      svgU.innerHTML = `
+        <rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="#FDFBF7" stroke="#DDD6C9"/>
+        <rect x="${ml}" y="${mt}" width="${pw}" height="${(yU(66.7) - mt).toFixed(1)}" fill="#FEE2E2" opacity="0.55"/>
+        ${grid}
+        <line x1="${ml}" y1="${yU(66.7).toFixed(1)}" x2="${W - mr}" y2="${yU(66.7).toFixed(1)}" stroke="#B91C1C" stroke-width="1.6" stroke-dasharray="5 3"/>
+        <text x="${W - mr - 4}" y="${(yU(66.7) - 5).toFixed(1)}" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.6" font-weight="600" fill="#991B1B">SF = 1.50 Gate (66.7% Max)</text>
+        ${barSvg}
+      `;
+
+      // Right SVG: Normalized Transient Trace
+      const svgT = document.getElementById('svg-arrest-trace');
+      const mlt = 46, mrt = 14, mtt = 18, mbt = 32;
+      const pwt = W - mlt - mrt, pht = H - mtt - mbt;
+      let tHtml = '';
+
+      if (m.curveMode === 'fwd' || m.curveMode === 'back') {
+        const xT = ms => mlt + ((ms + 15) / 70) * pwt;
+        const yT = p => mtt + ((110 - p) / 110) * pht;
+        const stopPts = m.curveMode === 'fwd'
+          ? [[-15,0],[0,0],[3,26],[10,48],[22,72],[37.4,100],[39,54],[55,46]]
+          : [[-15,0],[0,0],[4,30],[12,56],[24,80],[35.1,100],[37,48],[55,36]];
+        const actPts = m.curveMode === 'fwd'
+          ? [[-15,46],[0,46],[6,10],[12,4],[22,22],[36,52],[38,8],[55,2]]
+          : [[-15,32],[0,32],[6,44],[14,68],[25,88],[35.1,96],[37,26],[55,6]];
+        const gyroPts = [[-15,27],[0,27],[5,12],[10,2],[20,1],[37,6],[55,0]];
+
+        const toStr = pts => pts.map(p => `${xT(p[0]).toFixed(1)},${yT(p[1]).toFixed(1)}`).join(' ');
+        let gt = '';
+        [0, 25, 50, 75, 100].forEach(v => {
+          const yy = yT(v);
+          gt += `<line x1="${mlt}" y1="${yy.toFixed(1)}" x2="${W - mrt}" y2="${yy.toFixed(1)}" stroke="#EAE3D7"/>`;
+          gt += `<text x="${mlt - 6}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.8" fill="#78716C">${v}%</text>`;
+        });
+        [-10, 0, 10, 20, 30, 40, 50].forEach(ms => {
+          gt += `<text x="${xT(ms).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.8" fill="#78716C">${ms}</text>`;
+        });
+        tHtml = `
+          <rect x="${mlt}" y="${mtt}" width="${pwt}" height="${pht}" fill="#FDFBF7" stroke="#DDD6C9"/>
+          ${gt}
+          <line x1="${xT(40).toFixed(1)}" y1="${mtt}" x2="${xT(40).toFixed(1)}" y2="${mtt + pht}" stroke="#1C1917" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text x="${(xT(40) + 3).toFixed(1)}" y="${mtt + 14}" font-family="'JetBrains Mono', monospace" font-size="8.2" fill="#44403C">40 ms</text>
+          <polyline fill="none" stroke="#B85D19" stroke-width="2.2" points="${toStr(stopPts)}"/>
+          <polyline fill="none" stroke="#1B4D5C" stroke-width="1.8" stroke-dasharray="5 3" points="${toStr(actPts)}"/>
+          <polyline fill="none" stroke="#2A654A" stroke-width="1.6" stroke-dasharray="2 2" points="${toStr(gyroPts)}"/>
+          <g transform="translate(${mlt + 8}, ${mtt + 11})">
+            <line x1="0" y1="0" x2="12" y2="0" stroke="#B85D19" stroke-width="2.2"/><text x="16" y="3" font-family="'JetBrains Mono', monospace" font-size="8.1" fill="#B85D19">Stop Load</text>
+            <line x1="74" y1="0" x2="86" y2="0" stroke="#1B4D5C" stroke-width="1.8" stroke-dasharray="4 2"/><text x="90" y="3" font-family="'JetBrains Mono', monospace" font-size="8.1" fill="#1B4D5C">Actuator</text>
+            <line x1="146" y1="0" x2="158" y2="0" stroke="#2A654A" stroke-width="1.6" stroke-dasharray="2 2"/><text x="162" y="3" font-family="'JetBrains Mono', monospace" font-size="8.1" fill="#2A654A">3D Gyro</text>
+          </g>
+          <text x="${(mlt + W - mrt) / 2}" y="${H - 2}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.1" fill="#78716C">Time Since Stop Contact [ms]</text>
+        `;
+      } else if (m.curveMode === 'motorout') {
+        const xT = s => mlt + (s / 2.5) * pwt;
+        const yT = p => mtt + ((110 - p) / 110) * pht;
+        const healthy = [[0,100],[0.5,100],[2.5,100]];
+        const failed = [[0,100],[0.5,100],[0.9,82.5],[1.3,69.5],[1.7,60.0],[2.1,54.0],[2.5,50.6]];
+        const toStr = pts => pts.map(p => `${xT(p[0]).toFixed(1)},${yT(p[1]).toFixed(1)}`).join(' ');
+        let gt = '';
+        [0, 25, 50, 75, 100].forEach(v => {
+          const yy = yT(v);
+          gt += `<line x1="${mlt}" y1="${yy.toFixed(1)}" x2="${W - mrt}" y2="${yy.toFixed(1)}" stroke="#EAE3D7"/>`;
+          gt += `<text x="${mlt - 6}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.8" fill="#78716C">${v}%</text>`;
+        });
+        [0, 0.5, 1.0, 1.5, 2.0, 2.5].forEach(s => {
+          gt += `<text x="${xT(s).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.8" fill="#78716C">${s.toFixed(1)}s</text>`;
+        });
+        tHtml = `
+          <rect x="${mlt}" y="${mtt}" width="${pwt}" height="${pht}" fill="#FDFBF7" stroke="#DDD6C9"/>
+          ${gt}
+          <line x1="${xT(0.5).toFixed(1)}" y1="${mtt}" x2="${xT(0.5).toFixed(1)}" y2="${mtt + pht}" stroke="#1C1917" stroke-width="1.1" stroke-dasharray="3 3"/>
+          <text x="${(xT(0.5) + 4).toFixed(1)}" y="${mtt + 14}" font-family="'JetBrains Mono', monospace" font-size="8.2" fill="#44403C">Motor Cut</text>
+          <polyline fill="none" stroke="#2A654A" stroke-width="2" points="${toStr(healthy)}"/>
+          <polyline fill="none" stroke="#B85D19" stroke-width="2.4" points="${toStr(failed)}"/>
+          <text x="${(xT(2.5) - 4).toFixed(1)}" y="${(yT(50.6) - 8).toFixed(1)}" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="600" fill="#B85D19">50.6%</text>
+        `;
+      } else {
+        const xT = s => mlt + (s / 5.0) * pwt;
+        const yT = deg => mtt + ((100 - deg) / 105) * pht;
+        const cmd = [[0,0],[0.2,0],[2.2,90],[2.7,90],[4.7,0],[5.0,0]];
+        const load = [[0,18],[0.2,18],[0.4,34],[2.0,34],[2.2,18],[2.7,18],[2.9,34],[4.5,34],[4.7,18],[5.0,18]];
+        const toStr = (pts, fn) => pts.map(p => `${xT(p[0]).toFixed(1)},${fn(p[1]).toFixed(1)}`).join(' ');
+        let gt = '';
+        [0, 30, 60, 90].forEach(d => {
+          const yy = yT(d);
+          gt += `<line x1="${mlt}" y1="${yy.toFixed(1)}" x2="${W - mrt}" y2="${yy.toFixed(1)}" stroke="#EAE3D7"/>`;
+          gt += `<text x="${mlt - 6}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="8.8" fill="#78716C">${d}°</text>`;
+        });
+        [0, 1, 2, 3, 4, 5].forEach(s => {
+          gt += `<text x="${xT(s).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="8.8" fill="#78716C">${s}s</text>`;
+        });
+        tHtml = `
+          <rect x="${mlt}" y="${mtt}" width="${pwt}" height="${pht}" fill="#FDFBF7" stroke="#DDD6C9"/>
+          ${gt}
+          <polyline fill="none" stroke="#1B4D5C" stroke-width="2.2" points="${toStr(cmd, yT)}"/>
+          <polyline fill="none" stroke="#B85D19" stroke-width="1.8" stroke-dasharray="4 3" points="${toStr(load, yT)}"/>
+          <g transform="translate(${mlt + 8}, ${mtt + 12})">
+            <line x1="0" y1="0" x2="12" y2="0" stroke="#1B4D5C" stroke-width="2.2"/><text x="16" y="3" font-family="'JetBrains Mono', monospace" font-size="8.1" fill="#1B4D5C">Tilt Angle (0–90–0°)</text>
+            <line x1="138" y1="0" x2="150" y2="0" stroke="#B85D19" stroke-width="1.8" stroke-dasharray="4 2"/><text x="154" y="3" font-family="'JetBrains Mono', monospace" font-size="8.1" fill="#B85D19">Scaled Hinge Load</text>
+          </g>
+        `;
+      }
+      svgT.innerHTML = tHtml;
+    }
+    renderMargin();
+  </script>
+</body>
+</html>

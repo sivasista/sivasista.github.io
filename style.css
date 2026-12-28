@@ -349,6 +349,9 @@ h3 {
   transform: translateY(-1px);
   text-decoration: none;
 }
+.achieved-tile + .roadmap-list {
+  margin-top: 26px;
+}
 .achieved-tile-body {
   display: flex;
   flex-direction: column;
