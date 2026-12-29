@@ -361,10 +361,15 @@ h3 {
   color: var(--ink-muted);
   margin: 2px 0 6px;
 }
-.achieved-tile.tile-inactive {
+.latest-section .tile-upcoming-label {
+  margin: -6px 0 8px;
+}
+.achieved-tile.tile-inactive,
+.spotlight.tile-inactive {
   background: var(--bg-well);
   border-color: var(--rule);
   border-left-color: var(--rule);
+  border-top-color: var(--rule);
   filter: grayscale(100%);
   opacity: 0.58;
   cursor: default;
